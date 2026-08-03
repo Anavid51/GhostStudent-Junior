@@ -1,1239 +1,1946 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GhostStudent – Logo Creator</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700;800;900&display=swap');
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GhostStudent – Plateforme Scolaire Intelligente</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--gold:#D4A017;--gold-l:#E8C547;--gold-d:#8B6914;
+--green:#0D9B5C;--green-l:#12B86A;--green-d:#07704A;
+--red:#C0392B;--red-l:#E74C3C;
+--orange:#D35400;--orange-l:#E67E22;
+--turq:#0097A7;--turq-l:#00BCD4;
+--bg:#09090B;--bg2:#111114;--bg3:#18181B;--bg4:#27272A;
+--card:#141417;--card2:#1C1C20;--card3:#2A2A2E;
+--border:#27272A;--border-h:#3F3F46;
+--text:#FAFAFA;--text2:#A1A1AA;--text3:#71717A;--text4:#52525B;
+--r:12px;--rl:16px;--sh:0 4px 24px rgba(0,0,0,.4);--tr:all .25s ease;
+}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.6;font-size:14px;overflow-x:hidden}
+.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+/* SIDEBAR */
+.sb{background:var(--bg2);border-right:1px solid var(--border);position:fixed;width:248px;height:100vh;overflow-y:auto;display:flex;flex-direction:column;z-index:50;transition:var(--tr)}
+.sb-head{padding:18px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.sb-logo{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.sb-logo svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sb-brand{font-size:.9rem;font-weight:800;letter-spacing:-.3px;color:var(--gold-l);line-height:1.2}
+.sb-brand small{display:block;font-size:.6rem;font-weight:500;color:var(--text4);letter-spacing:1px;text-transform:uppercase;margin-top:1px}
+.sb-nav{flex:1;padding:10px 8px;overflow-y:auto}
+.sb-sec{margin-bottom:16px}
+.sb-sec-t{font-size:.58rem;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--text4);padding:0 10px;margin-bottom:3px;margin-top:4px}
+.sb-btn{display:flex;align-items:center;gap:9px;width:100%;padding:8px 10px;border:none;border-radius:7px;background:0;color:var(--text3);font-size:.8rem;font-weight:500;cursor:pointer;transition:var(--tr);text-align:left;font-family:inherit;position:relative}
+.sb-btn:hover{background:var(--bg3);color:var(--text2)}
+.sb-btn.act{background:rgba(212,160,23,.09);color:var(--gold-l);font-weight:600}
+.sb-btn.act::before{content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);width:2.5px;height:18px;background:var(--gold);border-radius:0 3px 3px 0}
+.sb-btn .ic{width:16px;text-align:center;font-size:.8rem;opacity:.75;flex-shrink:0}
+.sb-btn .cnt{margin-left:auto;background:var(--red);color:#fff;font-size:.58rem;font-weight:700;padding:1px 5px;border-radius:8px;min-width:18px;text-align:center}
+.sb-foot{border-top:1px solid var(--border);flex-shrink:0}
+.sb-mail{padding:8px 12px;border-top:1px solid var(--border)}
+.sb-mail a{font-size:.62rem;color:var(--text4);text-decoration:none;transition:var(--tr);display:block;text-align:center}
+.sb-mail a:hover{color:var(--gold)}
+.sb-status{display:flex;align-items:center;gap:6px;font-size:.65rem;color:var(--green);font-weight:600;padding:6px 12px;background:rgba(13,155,92,.05);margin:8px;border-radius:7px}
+.sb-status::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--green);animation:blk 2s infinite;flex-shrink:0}
+@keyframes blk{0%,100%{opacity:1}50%{opacity:.2}}
+.sb-user{display:flex;align-items:center;gap:9px;padding:10px 12px;cursor:pointer;transition:var(--tr)}
+.sb-user:hover{background:var(--bg3)}
+.sb-av{width:30px;height:30px;border-radius:8px;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fff;flex-shrink:0}
+.sb-uname{font-size:.78rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-ulvl{font-size:.62rem;color:var(--text4)}
 
-        :root {
-            --gold: #FFD700;
-            --gold2: #FFA500;
-            --gold3: #FF8C00;
-            --green: #00C853;
-            --green2: #00E676;
-            --green3: #1B5E20;
-            --yellow: #FFEB3B;
-            --yellow2: #FFF176;
-            --red: #D32F2F;
-            --red2: #FF5252;
-            --black: #0A0A0A;
-            --black2: #1A1A1A;
-            --orange: #FF6D00;
-            --orange2: #FF9100;
-            --turquoise: #00BCD4;
-            --turquoise2: #00E5FF;
-            --turquoise3: #006064;
-        }
+/* MAIN */
+.main{margin-left:248px;min-height:100vh;display:flex;flex-direction:column}
+.tb{display:flex;align-items:center;justify-content:space-between;padding:11px 26px;background:rgba(9,9,11,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:40}
+.tb-title{font-size:.95rem;font-weight:700}
+.tb-r{display:flex;align-items:center;gap:7px}
+.tb-search{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 13px;width:230px;transition:var(--tr)}
+.tb-search:focus-within{border-color:var(--gold-d);box-shadow:0 0 0 2px rgba(212,160,23,.08)}
+.tb-search input{background:0;border:0;color:var(--text);font-size:.78rem;width:100%;outline:0;font-family:inherit}
+.tb-search input::placeholder{color:var(--text4)}
+.tb-btn{width:34px;height:34px;border-radius:7px;border:1px solid var(--border);background:var(--card);color:var(--text3);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:var(--tr);font-size:.82rem;position:relative;font-family:inherit}
+.tb-btn:hover{border-color:var(--gold-d);color:var(--gold)}
+.tb-dot{position:absolute;top:4px;right:4px;width:6px;height:6px;background:var(--red);border-radius:50%;border:1.5px solid var(--bg)}
 
-        body {
-            background: #0A0A0A;
-            font-family: 'Inter', sans-serif;
-            min-height: 100vh;
-            color: white;
-            overflow-x: hidden;
-        }
+/* PAGES */
+.pg{display:none;padding:22px 26px;flex:1;animation:pgIn .3s ease}
+.pg.act{display:block}
+@keyframes pgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.pg-head{margin-bottom:22px}
+.pg-head h1{font-size:1.35rem;font-weight:800;letter-spacing:-.4px;margin-bottom:3px}
+.pg-head p{color:var(--text3);font-size:.82rem}
 
-        /* ===== HEADER ===== */
-        .header {
-            text-align: center;
-            padding: 40px 20px 20px;
-        }
+/* CARDS */
+.c{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:18px;transition:var(--tr)}
+.c:hover{border-color:var(--border-h)}
+.c-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.c-title{font-size:.85rem;font-weight:700;display:flex;align-items:center;gap:7px}
+.c-act{font-size:.72rem;color:var(--gold);cursor:pointer;font-weight:600;transition:var(--tr)}
+.c-act:hover{color:var(--gold-l)}
 
-        .header h1 {
-            font-family: 'Orbitron', monospace;
-            font-size: 1.8rem;
-            font-weight: 900;
-            background: linear-gradient(135deg, var(--gold), var(--orange), var(--red), var(--turquoise));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-        }
+/* GRIDS */
+.g{display:grid;gap:14px}
+.g2{grid-template-columns:1fr 1fr}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
 
-        .header p {
-            color: #666;
-            margin-top: 8px;
-            font-size: 0.9rem;
-        }
+/* BUTTONS */
+.btn{padding:8px 15px;border:none;border-radius:8px;cursor:pointer;font-size:.78rem;font-weight:600;transition:var(--tr);font-family:inherit;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--sh)}
+.btn:active{transform:translateY(0)}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#fff}
+.btn-s{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff}
+.btn-d{background:linear-gradient(135deg,var(--red),var(--red-l));color:#fff}
+.btn-o{background:linear-gradient(135deg,var(--orange),var(--orange-l));color:#fff}
+.btn-t{background:linear-gradient(135deg,var(--turq),var(--turq-l));color:#fff}
+.btn-g{background:0;border:1px solid var(--border);color:var(--text3)}
+.btn-g:hover{border-color:var(--gold-d);color:var(--gold)}
+.btn-sm{padding:5px 10px;font-size:.7rem}
+.btn-w{width:100%;justify-content:center}
 
-        /* ===== PALETTE DISPLAY ===== */
-        .palette-strip {
-            display: flex;
-            justify-content: center;
-            gap: 0;
-            margin: 20px auto;
-            max-width: 600px;
-            border-radius: 50px;
-            overflow: hidden;
-            box-shadow: 0 0 40px rgba(255,215,0,0.2);
-        }
+/* INPUTS */
+.fg{margin-bottom:12px}
+.fl{display:block;font-size:.72rem;font-weight:600;color:var(--text3);margin-bottom:4px}
+.fi{width:100%;padding:8px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;color:var(--text);font-size:.8rem;font-family:inherit;outline:0;transition:var(--tr)}
+.fi:focus{border-color:var(--gold-d);box-shadow:0 0 0 2px rgba(212,160,23,.07)}
+select.fi{cursor:pointer;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%2352525B'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+textarea.fi{resize:vertical;min-height:70px;line-height:1.5}
 
-        .palette-color {
-            height: 12px;
-            flex: 1;
-        }
+/* BADGES */
+.bd{display:inline-flex;align-items:center;padding:2px 7px;border-radius:5px;font-size:.62rem;font-weight:700;letter-spacing:.2px}
+.bd-gold{background:rgba(212,160,23,.1);color:var(--gold-l)}
+.bd-green{background:rgba(13,155,92,.1);color:var(--green-l)}
+.bd-red{background:rgba(192,57,43,.1);color:var(--red-l)}
+.bd-orange{background:rgba(211,84,0,.1);color:var(--orange-l)}
+.bd-turq{background:rgba(0,151,167,.1);color:var(--turq-l)}
+.bd-gray{background:rgba(82,82,91,.15);color:var(--text3)}
 
-        /* ===== MAIN GRID ===== */
-        .logos-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            padding: 30px 40px;
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+/* PROGRESS */
+.prog{height:4px;background:var(--bg3);border-radius:10px;overflow:hidden}
+.prog-f{height:100%;border-radius:10px;transition:width .9s ease}
 
-        .logo-card {
-            background: #111;
-            border-radius: 24px;
-            padding: 40px 30px;
-            border: 1px solid #222;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
+/* STAT CARDS */
+.sc{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:16px;transition:var(--tr)}
+.sc:hover{border-color:var(--border-h);transform:translateY(-2px);box-shadow:var(--sh)}
+.sc-v{font-size:1.45rem;font-weight:800;letter-spacing:-1px;margin-bottom:2px}
+.sc-l{font-size:.7rem;color:var(--text3);font-weight:500}
+.sc-ch{font-size:.62rem;font-weight:600;margin-top:5px;display:inline-flex;align-items:center;gap:2px;padding:1px 6px;border-radius:4px}
+.sc-up{background:rgba(13,155,92,.1);color:var(--green-l)}
+.sc-dn{background:rgba(192,57,43,.1);color:var(--red-l)}
 
-        .logo-card::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.4s;
-            border-radius: 24px;
-        }
+/* TASKS */
+.tk{display:flex;align-items:center;gap:11px;padding:11px 13px;background:var(--bg2);border-radius:9px;margin-bottom:5px;border:1px solid transparent;transition:var(--tr)}
+.tk:hover{border-color:var(--border)}
+.tk-pr{width:3px;height:26px;border-radius:3px;flex-shrink:0}
+.tk-ck{width:19px;height:19px;border-radius:5px;border:2px solid var(--text4);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:var(--tr);font-size:.58rem;color:transparent}
+.tk-ck:hover{border-color:var(--gold)}
+.tk-ck.dn{background:var(--green);border-color:var(--green);color:#fff}
+.tk-i{flex:1;min-width:0}
+.tk-n{font-weight:600;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tk-m{color:var(--text4);font-size:.7rem;margin-top:2px}
+.tk.done .tk-n{text-decoration:line-through;color:var(--text4)}
+.tk-del{color:var(--text4);cursor:pointer;font-size:.68rem;transition:var(--tr);padding:3px;flex-shrink:0}
+.tk-del:hover{color:var(--red)}
 
-        .logo-card:hover {
-            transform: translateY(-8px);
-            border-color: #333;
-        }
+/* TOAST */
+.toast-c{position:fixed;top:14px;right:14px;z-index:1000;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.toast{padding:11px 16px;border-radius:9px;font-weight:600;font-size:.78rem;display:flex;align-items:center;gap:8px;min-width:250px;max-width:340px;animation:tIn .3s ease;box-shadow:var(--sh);border:1px solid rgba(255,255,255,.07);pointer-events:all}
+.toast.out{animation:tOut .28s ease forwards}
+@keyframes tIn{from{transform:translateX(110%);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes tOut{to{transform:translateX(110%);opacity:0}}
+.ts{background:rgba(13,155,92,.93);color:#fff}
+.tw{background:rgba(212,160,23,.93);color:#fff}
+.ti{background:rgba(0,151,167,.93);color:#fff}
+.te{background:rgba(192,57,43,.93);color:#fff}
+.t-x{margin-left:auto;cursor:pointer;opacity:.6;font-size:.75rem}
+.t-x:hover{opacity:1}
 
-        .logo-card:hover::before { opacity: 1; }
+/* MODAL */
+.mo{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);backdrop-filter:blur(5px);z-index:200;align-items:center;justify-content:center;padding:16px}
+.mo.op{display:flex}
+.md{background:var(--card);border:1px solid var(--border);border-radius:var(--rl);padding:26px;max-width:500px;width:100%;animation:mdIn .28s ease;max-height:88vh;overflow-y:auto}
+@keyframes mdIn{from{transform:scale(.94) translateY(10px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.md-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.md-t{font-size:1rem;font-weight:800}
+.md-x{width:26px;height:26px;border-radius:6px;border:1px solid var(--border);background:0;color:var(--text4);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:var(--tr);font-size:.72rem;font-family:inherit}
+.md-x:hover{background:rgba(192,57,43,.1);border-color:var(--red);color:var(--red)}
 
-        .logo-label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: #555;
-            text-align: center;
-        }
+/* CHAT */
+.chat-c{height:360px;overflow-y:auto;padding:14px;background:var(--bg2);border-radius:11px;margin-bottom:11px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.ch-m{max-width:82%;padding:11px 15px;border-radius:13px;font-size:.82rem;line-height:1.6;animation:chIn .28s ease}
+@keyframes chIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.ch-m.bot{background:var(--card2);color:var(--text);align-self:flex-start;border-bottom-left-radius:3px;border:1px solid var(--border)}
+.ch-m.usr{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.ch-m .ch-t{font-size:.58rem;opacity:.45;margin-top:5px;display:block}
 
-        .logo-variant-name {
-            font-size: 0.8rem;
-            font-weight: 600;
-            color: #666;
-            text-align: center;
-        }
+/* TIMER */
+.tm-w{display:flex;flex-direction:column;align-items:center;padding:20px 10px}
+.tm-ring{position:relative;width:180px;height:180px}
+.tm-ring svg{transform:rotate(-90deg);width:180px;height:180px}
+.tm-ring circle{fill:none;stroke-width:7;cx:90;cy:90;r:80}
+.tm-bg-c{stroke:var(--bg3)}
+.tm-fl{stroke:url(#tGrad);stroke-dasharray:502.65;stroke-dashoffset:502.65;stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+.tm-ct{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.tm-time{font-size:2.5rem;font-weight:800;letter-spacing:-2px;font-variant-numeric:tabular-nums}
+.tm-lbl{font-size:.62rem;color:var(--text4);font-weight:600;text-transform:uppercase;letter-spacing:2px}
 
-        /* ===== DOWNLOAD BTN ===== */
-        .download-btn {
-            padding: 8px 20px;
-            border-radius: 20px;
-            border: none;
-            font-size: 0.75rem;
-            font-weight: 700;
-            cursor: pointer;
-            letter-spacing: 1px;
-            transition: all 0.3s;
-            font-family: inherit;
-        }
+/* TABS */
+.tabs{display:flex;gap:2px;background:var(--bg2);padding:3px;border-radius:7px;margin-bottom:14px}
+.tab{padding:5px 12px;border:0;border-radius:5px;background:0;color:var(--text4);font-size:.75rem;font-weight:600;cursor:pointer;transition:var(--tr);font-family:inherit}
+.tab:hover{color:var(--text3)}
+.tab.act{background:var(--card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.25)}
 
-        .download-btn:hover {
-            transform: scale(1.05);
-            box-shadow: 0 4px 20px rgba(255,215,0,0.3);
-        }
+/* ALERTS */
+.al{padding:11px 14px;border-radius:9px;margin-bottom:7px;border-left:3px solid;font-size:.8rem}
+.al-d{background:rgba(192,57,43,.04);border-color:var(--red)}
+.al-w{background:rgba(212,160,23,.04);border-color:var(--gold)}
+.al-s{background:rgba(13,155,92,.04);border-color:var(--green)}
+.al-t{font-weight:700;margin-bottom:2px;font-size:.76rem}
+.al-b{color:var(--text3);font-size:.73rem;line-height:1.5}
 
-        /* ===== DIVIDER ===== */
-        .section-title {
-            text-align: center;
-            padding: 30px 40px 10px;
-            font-family: 'Orbitron', monospace;
-            font-size: 0.85rem;
-            letter-spacing: 4px;
-            color: #444;
-            text-transform: uppercase;
-        }
+/* NOTE ENTRY */
+.ne{display:flex;align-items:center;justify-content:space-between;padding:9px 13px;background:var(--bg2);border-radius:8px;margin-bottom:5px;transition:var(--tr)}
+.ne:hover{background:var(--bg3)}
+.ne-v{font-weight:800;font-size:.95rem}
+.ne-del{color:var(--text4);cursor:pointer;font-size:.68rem;transition:var(--tr)}
+.ne-del:hover{color:var(--red)}
 
-        .section-divider {
-            height: 1px;
-            background: linear-gradient(90deg, transparent, #333, transparent);
-            margin: 0 40px 30px;
-        }
+/* FLASHCARD */
+.fc{perspective:800px;height:190px;cursor:pointer}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s ease;transform-style:preserve-3d}
+.fc.fl .fc-in{transform:rotateY(180deg)}
+.fc-fr,.fc-bk{position:absolute;width:100%;height:100%;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center}
+.fc-fr{background:var(--card);border:1px solid var(--border)}
+.fc-bk{background:linear-gradient(135deg,var(--gold-d),var(--gold));color:#fff;transform:rotateY(180deg)}
 
-        /* ===== FULL WIDTH LOGO ===== */
-        .full-logo-card {
-            background: #111;
-            border-radius: 24px;
-            padding: 60px 40px;
-            border: 1px solid #222;
-            margin: 0 40px 30px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            gap: 30px;
-            transition: all 0.4s;
-            cursor: pointer;
-        }
+/* CHART */
+.mini-ch{display:flex;align-items:flex-end;gap:4px;height:56px;padding:8px 0 0}
+.ch-bar{flex:1;border-radius:3px 3px 0 0;min-height:4px;position:relative;cursor:pointer;transition:var(--tr)}
+.ch-bar:hover{opacity:.75}
+.ch-tip{position:absolute;top:-22px;left:50%;transform:translateX(-50%);background:var(--bg4);color:var(--text);font-size:.58rem;font-weight:700;padding:2px 6px;border-radius:4px;opacity:0;transition:var(--tr);pointer-events:none;white-space:nowrap}
+.ch-bar:hover .ch-tip{opacity:1}
+.ch-lbl{display:flex;gap:4px;margin-top:4px}
+.ch-lbl span{flex:1;text-align:center;font-size:.55rem;color:var(--text4);font-weight:600}
 
-        .full-logo-card:hover {
-            border-color: #FFD700;
-            box-shadow: 0 0 60px rgba(255,215,0,0.1);
-        }
+/* QUIZ */
+.qo{padding:11px 15px;background:var(--bg2);border-radius:9px;margin-bottom:7px;cursor:pointer;border:2px solid transparent;transition:var(--tr);font-weight:500;font-size:.84rem;display:flex;align-items:center;gap:9px}
+.qo:hover{border-color:var(--gold-d);background:rgba(212,160,23,.03)}
+.qo-l{width:26px;height:26px;border-radius:6px;background:var(--card);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.72rem;color:var(--text3);flex-shrink:0;transition:var(--tr)}
+.qo.ok{border-color:var(--green);background:rgba(13,155,92,.05)}
+.qo.ok .qo-l{background:var(--green);color:#fff}
+.qo.no{border-color:var(--red);background:rgba(192,57,43,.05)}
+.qo.no .qo-l{background:var(--red);color:#fff}
+.qo.disabled{pointer-events:none}
 
-        /* ===== ANIMATIONS ===== */
-        @keyframes shimmer {
-            0% { background-position: -200% center; }
-            100% { background-position: 200% center; }
-        }
+/* NOTEBOOK */
+.nb-c{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px;transition:var(--tr)}
+.nb-c:hover{border-color:var(--border-h)}
+.nb-ct{font-weight:700;margin-bottom:5px;font-size:.86rem}
+.nb-cp{color:var(--text4);font-size:.76rem;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap}
+.nb-cm{display:flex;gap:8px;margin-top:9px;font-size:.66rem;color:var(--text4);align-items:center}
 
-        @keyframes rotate {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+/* EMPTY */
+.emp{text-align:center;padding:32px 16px}
+.emp-i{font-size:1.8rem;margin-bottom:10px;opacity:.3}
+.emp h3{font-size:.95rem;font-weight:700;margin-bottom:5px}
+.emp p{color:var(--text4);font-size:.8rem;margin-bottom:14px}
 
-        @keyframes pulse-glow {
-            0%, 100% { filter: drop-shadow(0 0 8px rgba(255,215,0,0.6)); }
-            50% { filter: drop-shadow(0 0 20px rgba(255,215,0,1)) drop-shadow(0 0 40px rgba(255,165,0,0.5)); }
-        }
+/* CONTACT BANNER */
+.contact-banner{background:linear-gradient(135deg,rgba(212,160,23,.08),rgba(211,84,0,.05));border:1px solid rgba(212,160,23,.15);border-radius:var(--r);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.contact-banner p{font-size:.78rem;color:var(--text3)}
+.contact-banner a{font-size:.78rem;color:var(--gold);font-weight:600;text-decoration:none;transition:var(--tr)}
+.contact-banner a:hover{color:var(--gold-l);text-decoration:underline}
 
-        @keyframes float {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
-        }
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--text4);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-d)}
 
-        @keyframes spin-slow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
+/* RESPONSIVE */
+@media(max-width:1100px){.g4{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr 1fr}}
+@media(max-width:768px){.app{grid-template-columns:1fr}.sb{display:none}.main{margin-left:0}.g2,.g3,.g4{grid-template-columns:1fr}.pg{padding:14px}.tb{padding:9px 14px}.tb-search{width:150px}}
 
-        @keyframes orbit {
-            from { transform: rotate(0deg) translateX(30px) rotate(0deg); }
-            to { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
-        }
+/* GRADE COLOR */
+.note-high{color:var(--green-l)}
+.note-mid{color:var(--gold-l)}
+.note-low{color:var(--red-l)}
 
-        @keyframes dash {
-            to { stroke-dashoffset: 0; }
-        }
+/* OBJECTIVE */
+.obj-card{background:var(--card);border:1px solid var(--border);border-radius:var(--r);padding:15px;margin-bottom:9px;transition:var(--tr)}
+.obj-card:hover{border-color:var(--border-h)}
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.8); }
-            to { opacity: 1; transform: scale(1); }
-        }
-
-        /* ===== LOGO SVG WRAPPERS ===== */
-        .svg-wrap {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .svg-wrap svg {
-            animation: fadeIn 0.6s ease;
-        }
-
-        /* hover glow effects per card */
-        .card-gold:hover { box-shadow: 0 20px 60px rgba(255,215,0,0.15); }
-        .card-green:hover { box-shadow: 0 20px 60px rgba(0,200,83,0.15); }
-        .card-turq:hover { box-shadow: 0 20px 60px rgba(0,188,212,0.15); }
-        .card-red:hover { box-shadow: 0 20px 60px rgba(211,47,47,0.15); }
-        .card-orange:hover { box-shadow: 0 20px 60px rgba(255,109,0,0.15); }
-        .card-multi:hover { box-shadow: 0 20px 60px rgba(255,215,0,0.2); }
-
-        /* ===== FLOATING ELEMENTS ===== */
-        .logo-floating {
-            animation: float 3s ease-in-out infinite;
-        }
-
-        .logo-pulse {
-            animation: pulse-glow 2s ease-in-out infinite;
-        }
-
-        /* ===== EXPORT PANEL ===== */
-        .export-panel {
-            display: flex;
-            gap: 12px;
-            justify-content: center;
-            padding: 20px;
-            flex-wrap: wrap;
-        }
-
-        .export-btn {
-            padding: 12px 24px;
-            border-radius: 12px;
-            border: 1px solid #333;
-            background: #1a1a1a;
-            color: #aaa;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s;
-            font-family: inherit;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .export-btn:hover {
-            border-color: var(--gold);
-            color: var(--gold);
-            background: rgba(255,215,0,0.05);
-        }
-
-        /* ===== SIZE PREVIEW ===== */
-        .size-preview {
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 20px;
-            padding: 20px 40px;
-            background: #111;
-            border-radius: 20px;
-            margin: 0 40px 30px;
-            border: 1px solid #1e1e1e;
-        }
-
-        .size-item {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .size-label {
-            font-size: 0.65rem;
-            color: #555;
-            font-weight: 700;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        @media (max-width: 900px) {
-            .logos-grid { grid-template-columns: repeat(2, 1fr); padding: 20px; }
-            .full-logo-card { margin: 0 20px 30px; }
-            .size-preview { margin: 0 20px 30px; flex-wrap: wrap; }
-        }
-
-        @media (max-width: 600px) {
-            .logos-grid { grid-template-columns: 1fr; }
-        }
-    </style>
+/* SEPARATOR */
+hr.sep{border:none;border-top:1px solid var(--border);margin:14px 0}
+</style>
 </head>
 <body>
+<div class="toast-c" id="toasts"></div>
+<div class="app">
 
-<!-- HEADER -->
-<div class="header">
-    <h1>GhostStudent</h1>
-    <p>Collection de logos officiels · Palettes or, vert, jaune, rouge, noir, orange, turquoise</p>
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-head">
+    <div class="sb-logo">
+      <svg viewBox="0 0 24 24"><path d="M12 3C8.5 3 6 6 6 10v8l-2 2h4c0 1.1.9 2 2 2h4c1.1 0 2-.9 2-2h4l-2-2v-8c0-4-2.5-7-6-7z"/><circle cx="9" cy="11" r="1.5"/><circle cx="15" cy="11" r="1.5"/><path d="M9.5 15s1 2 2.5 2 2.5-2 2.5-2"/></svg>
+    </div>
+    <div class="sb-brand">GhostStudent<small>Plateforme scolaire IA</small></div>
+  </div>
+
+  <nav class="sb-nav">
+    <div class="sb-sec">
+      <div class="sb-sec-t">Principal</div>
+      <button class="sb-btn act" onclick="nav('dash',this)"><span class="ic">⊞</span>Tableau de bord</button>
+      <button class="sb-btn" onclick="nav('plan',this)"><span class="ic">⊟</span>Planning<span class="cnt" id="evt-cnt">0</span></button>
+      <button class="sb-btn" onclick="nav('mat',this)"><span class="ic">⊠</span>Matières</button>
+      <button class="sb-btn" onclick="nav('notes',this)"><span class="ic">⊡</span>Relevé de notes</button>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-sec-t">Apprentissage</div>
+      <button class="sb-btn" onclick="nav('quiz',this)"><span class="ic">◈</span>Évaluation</button>
+      <button class="sb-btn" onclick="nav('flash',this)"><span class="ic">⊞</span>Fiches mémo</button>
+      <button class="sb-btn" onclick="nav('ia',this)"><span class="ic">◎</span>Assistant IA</button>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-sec-t">Productivité</div>
+      <button class="sb-btn" onclick="nav('focus',this)"><span class="ic">◷</span>Concentration</button>
+      <button class="sb-btn" onclick="nav('nb',this)"><span class="ic">▤</span>Bloc-notes</button>
+      <button class="sb-btn" onclick="nav('obj',this)"><span class="ic">◉</span>Objectifs</button>
+    </div>
+    <div class="sb-sec">
+      <div class="sb-sec-t">Analyses</div>
+      <button class="sb-btn" onclick="nav('sim',this)"><span class="ic">◑</span>Simulateur</button>
+      <button class="sb-btn" onclick="nav('profil',this)"><span class="ic">◐</span>Mon profil</button>
+    </div>
+  </nav>
+
+  <div class="sb-foot">
+    <div class="sb-status">Données sauvegardées localement</div>
+    <div class="sb-user" onclick="openM('m-set')">
+      <div class="sb-av" id="sb-av">A</div>
+      <div style="min-width:0">
+        <div class="sb-uname" id="sb-un">Alex Martin</div>
+        <div class="sb-ulvl" id="sb-ul">3ème · Niveau 1</div>
+      </div>
+    </div>
+    <div class="sb-mail">
+      <a href="mailto:assianael51@gmail.com">✉ assianael51@gmail.com</a>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+  <header class="tb">
+    <div class="tb-title" id="tb-t">Tableau de bord</div>
+    <div class="tb-r">
+      <div class="tb-search">
+        <span style="color:var(--text4);font-size:.8rem">⌕</span>
+        <input placeholder="Rechercher une matière, une tâche…" id="g-search" oninput="doSearch(this.value)">
+      </div>
+      <button class="tb-btn" onclick="openNotif()" title="Notifications">⚑<span class="tb-dot"></span></button>
+      <button class="tb-btn" onclick="openM('m-set')" title="Paramètres">⚙</button>
+    </div>
+  </header>
+
+  <div id="pg-dash" class="pg act"></div>
+  <div id="pg-plan" class="pg"></div>
+  <div id="pg-mat" class="pg"></div>
+  <div id="pg-notes" class="pg"></div>
+  <div id="pg-quiz" class="pg"></div>
+  <div id="pg-flash" class="pg"></div>
+  <div id="pg-ia" class="pg"></div>
+  <div id="pg-focus" class="pg"></div>
+  <div id="pg-nb" class="pg"></div>
+  <div id="pg-obj" class="pg"></div>
+  <div id="pg-sim" class="pg"></div>
+  <div id="pg-profil" class="pg"></div>
+</main>
 </div>
 
-<!-- PALETTE STRIP -->
-<div class="palette-strip">
-    <div class="palette-color" style="background:#FFD700;"></div>
-    <div class="palette-color" style="background:#FFA500;"></div>
-    <div class="palette-color" style="background:#FF6D00;"></div>
-    <div class="palette-color" style="background:#FFEB3B;"></div>
-    <div class="palette-color" style="background:#00C853;"></div>
-    <div class="palette-color" style="background:#00BCD4;"></div>
-    <div class="palette-color" style="background:#D32F2F;"></div>
-    <div class="palette-color" style="background:#0A0A0A;border:1px solid #333;"></div>
+<!-- MODALS -->
+<div class="mo" id="m-task">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Nouvelle tâche</div><button class="md-x" onclick="closeM('m-task')">✕</button></div>
+    <div class="fg"><label class="fl">Intitulé de la tâche *</label><input class="fi" id="nt-name" placeholder="Ex : Réviser le chapitre 5 de mathématiques"></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Matière *</label><select class="fi" id="nt-mat"></select></div>
+      <div class="fg"><label class="fl">Priorité</label><select class="fi" id="nt-pri"><option value="high">Haute</option><option value="medium" selected>Moyenne</option><option value="low">Basse</option></select></div>
+    </div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Date d'échéance</label><input type="date" class="fi" id="nt-date"></div>
+      <div class="fg"><label class="fl">Durée estimée (min)</label><input type="number" class="fi" id="nt-time" value="30" min="5" max="480"></div>
+    </div>
+    <div class="fg"><label class="fl">Note additionnelle</label><input class="fi" id="nt-note" placeholder="Facultatif…"></div>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-p btn-w" onclick="addTask()">Enregistrer la tâche</button><button class="btn btn-g" onclick="closeM('m-task')">Annuler</button></div>
+  </div>
 </div>
 
-<!-- ===== SECTION 1: LOGOS PRINCIPAUX ===== -->
-<div class="section-title">◆ Logos Principaux</div>
-<div class="section-divider"></div>
-
-<!-- LOGO HERO – FULL WIDTH -->
-<div class="full-logo-card card-multi" id="logo-hero">
-    <div class="svg-wrap">
-        <svg width="520" height="140" viewBox="0 0 520 140" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-                <!-- GRADIENTS -->
-                <linearGradient id="ghostGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#FFD700"/>
-                    <stop offset="35%" style="stop-color:#FF6D00"/>
-                    <stop offset="70%" style="stop-color:#00BCD4"/>
-                    <stop offset="100%" style="stop-color:#00C853"/>
-                </linearGradient>
-                <linearGradient id="textGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" style="stop-color:#FFD700"/>
-                    <stop offset="50%" style="stop-color:#FFA500"/>
-                    <stop offset="100%" style="stop-color:#FFD700"/>
-                </linearGradient>
-                <linearGradient id="textGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" style="stop-color:#00E5FF"/>
-                    <stop offset="100%" style="stop-color:#00C853"/>
-                </linearGradient>
-                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" style="stop-color:#1a1a1a"/>
-                    <stop offset="100%" style="stop-color:#0a0a0a"/>
-                </linearGradient>
-                <filter id="glow1">
-                    <feGaussianBlur stdDeviation="3" result="blur"/>
-                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-                <filter id="glow2">
-                    <feGaussianBlur stdDeviation="6" result="blur"/>
-                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
-                </filter>
-                <!-- CLIP PATH FOR GHOST SHAPE -->
-                <clipPath id="ghostClip">
-                    <path d="M20,55 Q20,10 60,10 Q100,10 100,55 L100,95 Q90,85 80,90 Q70,95 65,88 Q60,82 55,88 Q50,95 43,91 Q36,87 26,93 Z"/>
-                </clipPath>
-            </defs>
-
-            <!-- BACKGROUND PILL -->
-            <rect x="2" y="2" width="516" height="136" rx="22" fill="#111" stroke="url(#ghostGrad)" stroke-width="1.5" opacity="0.6"/>
-
-            <!-- GHOST ICON -->
-            <!-- Body -->
-            <path d="M20,58 Q20,12 60,12 Q100,12 100,58 L100,98 Q90,88 80,93 Q70,98 65,91 Q60,84 55,91 Q50,98 43,94 Q36,90 26,96 Z"
-                  fill="url(#ghostGrad)" filter="url(#glow2)" opacity="0.95"/>
-
-            <!-- Ghost highlight -->
-            <ellipse cx="52" cy="40" rx="10" ry="14" fill="rgba(255,255,255,0.12)"/>
-
-            <!-- Eyes -->
-            <ellipse cx="44" cy="52" rx="9" ry="10" fill="#0A0A0A"/>
-            <ellipse cx="76" cy="52" rx="9" ry="10" fill="#0A0A0A"/>
-            <!-- Eye shine -->
-            <circle cx="41" cy="49" r="3" fill="#FFD700"/>
-            <circle cx="73" cy="49" r="3" fill="#FFD700"/>
-            <circle cx="40" cy="48" r="1.2" fill="white"/>
-            <circle cx="72" cy="48" r="1.2" fill="white"/>
-
-            <!-- Mouth smile -->
-            <path d="M46,68 Q60,76 74,68" stroke="#0A0A0A" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-            <!-- STARS around ghost -->
-            <polygon points="15,20 17,15 19,20 24,20 20,23 22,28 17,25 12,28 14,23 10,20" fill="#FFD700" opacity="0.8" transform="scale(0.6) translate(-2,-5)"/>
-            <circle cx="108" cy="18" r="3" fill="#00E5FF" opacity="0.7"/>
-            <circle cx="15" cy="88" r="2" fill="#00C853" opacity="0.7"/>
-            <circle cx="105" cy="88" r="2.5" fill="#FF6D00" opacity="0.7"/>
-
-            <!-- GHOST TEXT -->
-            <text x="126" y="72" font-family="Exo 2, sans-serif" font-weight="900" font-size="58" fill="url(#textGrad1)" letter-spacing="-2" filter="url(#glow1)">Ghost</text>
-            <text x="126" y="115" font-family="Exo 2, sans-serif" font-weight="300" font-size="32" fill="url(#textGrad2)" letter-spacing="8">STUDENT</text>
-
-            <!-- ACCENT LINE -->
-            <line x1="126" y1="80" x2="510" y2="80" stroke="url(#ghostGrad)" stroke-width="1" opacity="0.3"/>
-
-            <!-- TAGLINE -->
-            <text x="510" y="72" font-family="Inter, sans-serif" font-weight="500" font-size="10" fill="#555" text-anchor="end" letter-spacing="1">TON COACH SCOLAIRE IA</text>
-
-            <!-- TOP RIGHT BADGE -->
-            <rect x="445" y="14" width="62" height="22" rx="11" fill="rgba(255,215,0,0.12)" stroke="#FFD700" stroke-width="1"/>
-            <text x="476" y="29" font-family="Orbitron, monospace" font-weight="700" font-size="8" fill="#FFD700" text-anchor="middle" letter-spacing="1">v2.0 IA</text>
-        </svg>
+<div class="mo" id="m-mat">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Ajouter une matière</div><button class="md-x" onclick="closeM('m-mat')">✕</button></div>
+    <div class="fg"><label class="fl">Nom de la matière *</label><input class="fi" id="nm-name" placeholder="Ex : Sciences de la Vie et de la Terre"></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Coefficient</label><input type="number" class="fi" id="nm-coef" value="3" min="1" max="10"></div>
+      <div class="fg"><label class="fl">Couleur d'accentuation</label>
+        <select class="fi" id="nm-col">
+          <option value="#D4A017">Or</option><option value="#0D9B5C">Vert</option>
+          <option value="#0097A7">Turquoise</option><option value="#C0392B">Rouge</option>
+          <option value="#D35400">Orange</option><option value="#8B5CF6">Violet</option>
+        </select>
+      </div>
     </div>
-    <div style="display:flex;gap:10px;">
-        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF6D00);color:#000;" onclick="downloadSVG('logo-hero')">⬇ Télécharger SVG</button>
-        <button class="download-btn" style="background:transparent;border:1px solid #333;color:#666;" onclick="copyLogo('logo-hero')">⎘ Copier</button>
-    </div>
-    <div class="logo-variant-name">Logo Principal · Version Complète Horizontale</div>
+    <div style="display:flex;gap:8px"><button class="btn btn-p btn-w" onclick="addMat()">Ajouter</button><button class="btn btn-g" onclick="closeM('m-mat')">Annuler</button></div>
+  </div>
 </div>
 
-<!-- LOGOS GRID -->
-<div class="logos-grid">
-
-    <!-- LOGO 1: ICÔNE SEULE – GOLD -->
-    <div class="logo-card card-gold" id="logo-1">
-        <div class="svg-wrap logo-floating">
-            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="g1bg" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" style="stop-color:#2a1f00"/>
-                        <stop offset="100%" style="stop-color:#0a0800"/>
-                    </radialGradient>
-                    <linearGradient id="g1ghost" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#FFE566"/>
-                        <stop offset="40%" style="stop-color:#FFD700"/>
-                        <stop offset="100%" style="stop-color:#FF8C00"/>
-                    </linearGradient>
-                    <filter id="f1glow">
-                        <feGaussianBlur stdDeviation="4" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                </defs>
-                <!-- Outer ring -->
-                <circle cx="70" cy="70" r="66" fill="url(#g1bg)" stroke="#FFD700" stroke-width="2"/>
-                <!-- Inner accent ring -->
-                <circle cx="70" cy="70" r="58" fill="none" stroke="#FFD700" stroke-width="0.5" opacity="0.3"/>
-
-                <!-- GHOST BODY -->
-                <path d="M35,75 Q35,28 70,28 Q105,28 105,75 L105,115 Q94,103 83,109 Q74,115 70,107 Q66,100 58,107 Q50,115 45,109 Q40,103 35,115 Z"
-                      fill="url(#g1ghost)" filter="url(#f1glow)"/>
-
-                <!-- Inner highlight -->
-                <ellipse cx="61" cy="58" rx="12" ry="16" fill="rgba(255,255,255,0.15)"/>
-
-                <!-- EYES -->
-                <ellipse cx="55" cy="70" rx="11" ry="12" fill="#0a0800"/>
-                <ellipse cx="85" cy="70" rx="11" ry="12" fill="#0a0800"/>
-                <!-- Pupils -->
-                <circle cx="52" cy="67" r="4" fill="#FF8C00"/>
-                <circle cx="82" cy="67" r="4" fill="#FF8C00"/>
-                <circle cx="51" cy="66" r="1.8" fill="white"/>
-                <circle cx="81" cy="66" r="1.8" fill="white"/>
-
-                <!-- SMILE -->
-                <path d="M57,86 Q70,94 83,86" stroke="#0a0800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-
-                <!-- STAR decorations -->
-                <text x="22" y="35" font-size="14" fill="#FFD700" opacity="0.8">✦</text>
-                <text x="104" y="32" font-size="10" fill="#FFA500" opacity="0.7">✦</text>
-                <text x="18" y="100" font-size="8" fill="#FF6D00" opacity="0.6">✦</text>
-                <text x="110" y="105" font-size="12" fill="#FFD700" opacity="0.6">✦</text>
-
-                <!-- Cap / Hat -->
-                <path d="M52,31 L70,10 L88,31 Z" fill="#FF8C00" opacity="0.8"/>
-                <rect x="48" y="29" width="44" height="5" rx="2.5" fill="#FFD700"/>
-            </svg>
-        </div>
-        <div class="logo-label">Logo Icône Or</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF8C00);color:#000;" onclick="downloadSVG('logo-1')">⬇ SVG</button>
+<div class="mo" id="m-evt">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Nouvel événement</div><button class="md-x" onclick="closeM('m-evt')">✕</button></div>
+    <div class="fg"><label class="fl">Description *</label><input class="fi" id="ne-desc" placeholder="Ex : Contrôle de mathématiques — chapitre 4"></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Jour</label>
+        <select class="fi" id="ne-day"><option>Lundi</option><option>Mardi</option><option>Mercredi</option><option>Jeudi</option><option>Vendredi</option><option>Samedi</option></select>
+      </div>
+      <div class="fg"><label class="fl">Heure</label><input type="time" class="fi" id="ne-time" value="14:00"></div>
     </div>
-
-    <!-- LOGO 2: TURQUOISE + VERT -->
-    <div class="logo-card card-turq" id="logo-2">
-        <div class="svg-wrap logo-floating" style="animation-delay:0.3s;">
-            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="g2bg" cx="50%" cy="50%" r="50%">
-                        <stop offset="0%" style="stop-color:#001a1f"/>
-                        <stop offset="100%" style="stop-color:#000a0c"/>
-                    </radialGradient>
-                    <linearGradient id="g2ghost" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#00E5FF"/>
-                        <stop offset="50%" style="stop-color:#00BCD4"/>
-                        <stop offset="100%" style="stop-color:#00C853"/>
-                    </linearGradient>
-                    <filter id="f2glow">
-                        <feGaussianBlur stdDeviation="5" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                </defs>
-                <!-- Hexagon BG -->
-                <polygon points="70,6 128,38 128,102 70,134 12,102 12,38" fill="url(#g2bg)" stroke="#00BCD4" stroke-width="2"/>
-                <polygon points="70,14 120,43 120,97 70,126 20,97 20,43" fill="none" stroke="#00BCD4" stroke-width="0.5" opacity="0.3"/>
-
-                <!-- GHOST -->
-                <path d="M36,76 Q36,30 70,30 Q104,30 104,76 L104,116 Q93,104 82,110 Q73,116 70,108 Q67,101 59,108 Q51,116 46,110 Q41,104 36,116 Z"
-                      fill="url(#g2ghost)" filter="url(#f2glow)"/>
-
-                <!-- Highlight -->
-                <ellipse cx="60" cy="58" rx="11" ry="15" fill="rgba(255,255,255,0.18)"/>
-
-                <!-- EYES -->
-                <ellipse cx="55" cy="70" rx="10" ry="12" fill="#000a0c"/>
-                <ellipse cx="85" cy="70" rx="10" ry="12" fill="#000a0c"/>
-                <circle cx="52" cy="67" r="4" fill="#00E5FF"/>
-                <circle cx="82" cy="67" r="4" fill="#00E5FF"/>
-                <circle cx="51" cy="66" r="1.8" fill="white"/>
-                <circle cx="81" cy="66" r="1.8" fill="white"/>
-
-                <!-- SMILE -->
-                <path d="M57,86 Q70,95 83,86" stroke="#000a0c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-
-                <!-- CIRCUIT LINES -->
-                <line x1="20" y1="60" x2="32" y2="60" stroke="#00BCD4" stroke-width="1" opacity="0.5"/>
-                <line x1="108" y1="60" x2="120" y2="60" stroke="#00C853" stroke-width="1" opacity="0.5"/>
-                <circle cx="20" cy="60" r="2" fill="#00BCD4" opacity="0.7"/>
-                <circle cx="120" cy="60" r="2" fill="#00C853" opacity="0.7"/>
-
-                <!-- ANTENNA -->
-                <line x1="70" y1="30" x2="70" y2="12" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="70" cy="10" r="4" fill="#00E5FF" opacity="0.9"/>
-                <circle cx="70" cy="10" r="7" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
-            </svg>
-        </div>
-        <div class="logo-label">Logo Tech Turquoise</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#00BCD4,#00C853);color:#000;" onclick="downloadSVG('logo-2')">⬇ SVG</button>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Type</label>
+        <select class="fi" id="ne-type"><option value="revision">Révision</option><option value="controle">Contrôle</option><option value="devoir">Devoir à rendre</option><option value="cours">Cours</option><option value="autre">Autre</option></select>
+      </div>
+      <div class="fg"><label class="fl">Matière associée</label><select class="fi" id="ne-mat"></select></div>
     </div>
-
-    <!-- LOGO 3: ROUGE + ORANGE – FIRE -->
-    <div class="logo-card card-red" id="logo-3">
-        <div class="svg-wrap logo-floating" style="animation-delay:0.6s;">
-            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="g3bg" cx="50%" cy="30%" r="70%">
-                        <stop offset="0%" style="stop-color:#1a0500"/>
-                        <stop offset="100%" style="stop-color:#0a0200"/>
-                    </radialGradient>
-                    <linearGradient id="g3ghost" x1="0%" y1="100%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#D32F2F"/>
-                        <stop offset="40%" style="stop-color:#FF5252"/>
-                        <stop offset="70%" style="stop-color:#FF6D00"/>
-                        <stop offset="100%" style="stop-color:#FFD700"/>
-                    </linearGradient>
-                    <filter id="f3glow">
-                        <feGaussianBlur stdDeviation="5" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                </defs>
-
-                <!-- Shield BG -->
-                <path d="M70,6 L126,30 L126,80 Q126,118 70,136 Q14,118 14,80 L14,30 Z"
-                      fill="url(#g3bg)" stroke="#FF5252" stroke-width="2"/>
-                <path d="M70,14 L118,35 L118,80 Q118,112 70,128 Q22,112 22,80 L22,35 Z"
-                      fill="none" stroke="#FF5252" stroke-width="0.5" opacity="0.3"/>
-
-                <!-- FLAMES behind ghost -->
-                <ellipse cx="70" cy="115" rx="28" ry="10" fill="#FF6D00" opacity="0.3"/>
-                <path d="M55,105 Q58,90 70,85 Q82,90 85,105 Q80,95 70,100 Q60,95 55,105Z" fill="#FFD700" opacity="0.4"/>
-
-                <!-- GHOST -->
-                <path d="M37,75 Q37,30 70,30 Q103,30 103,75 L103,115 Q92,103 81,109 Q72,115 70,107 Q68,100 60,107 Q52,115 47,109 Q42,103 37,115 Z"
-                      fill="url(#g3ghost)" filter="url(#f3glow)"/>
-
-                <!-- Highlight -->
-                <ellipse cx="60" cy="57" rx="11" ry="15" fill="rgba(255,255,255,0.15)"/>
-
-                <!-- EYES – skull style -->
-                <ellipse cx="55" cy="70" rx="11" ry="12" fill="#0a0200"/>
-                <ellipse cx="85" cy="70" rx="11" ry="12" fill="#0a0200"/>
-                <circle cx="52" cy="67" r="4" fill="#FFD700"/>
-                <circle cx="82" cy="67" r="4" fill="#FFD700"/>
-                <circle cx="51" cy="66" r="1.8" fill="white"/>
-                <circle cx="81" cy="66" r="1.8" fill="white"/>
-
-                <!-- ANGRY brows -->
-                <line x1="46" y1="60" x2="62" y2="63" stroke="#0a0200" stroke-width="3" stroke-linecap="round"/>
-                <line x1="78" y1="63" x2="94" y2="60" stroke="#0a0200" stroke-width="3" stroke-linecap="round"/>
-
-                <!-- SMIRK -->
-                <path d="M57,85 Q68,93 83,88" stroke="#0a0200" stroke-width="3" fill="none" stroke-linecap="round"/>
-
-                <!-- FIRE particles -->
-                <circle cx="28" cy="45" r="3" fill="#FFD700" opacity="0.7"/>
-                <circle cx="112" cy="50" r="2" fill="#FF6D00" opacity="0.6"/>
-                <circle cx="25" cy="90" r="2" fill="#FF5252" opacity="0.5"/>
-                <circle cx="115" cy="88" r="3" fill="#FFD700" opacity="0.6"/>
-            </svg>
-        </div>
-        <div class="logo-label">Logo Fire Rouge-Or</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#D32F2F,#FF6D00);color:#fff;" onclick="downloadSVG('logo-3')">⬇ SVG</button>
-    </div>
-
-    <!-- LOGO 4: VERT NATURE + OR -->
-    <div class="logo-card card-green" id="logo-4">
-        <div class="svg-wrap logo-floating" style="animation-delay:0.2s;">
-            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="g4bg" cx="50%" cy="50%" r="60%">
-                        <stop offset="0%" style="stop-color:#001a08"/>
-                        <stop offset="100%" style="stop-color:#000a03"/>
-                    </radialGradient>
-                    <linearGradient id="g4ghost" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#FFD700"/>
-                        <stop offset="50%" style="stop-color:#00E676"/>
-                        <stop offset="100%" style="stop-color:#00C853"/>
-                    </linearGradient>
-                    <filter id="f4glow">
-                        <feGaussianBlur stdDeviation="4" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                </defs>
-
-                <!-- LEAF / NATURE BG -->
-                <ellipse cx="70" cy="70" r="66" fill="url(#g4bg)" stroke="#00C853" stroke-width="2"/>
-                <!-- Leaf decoration -->
-                <path d="M20,70 Q30,20 70,15 Q110,20 120,70 Q110,120 70,125 Q30,120 20,70Z"
-                      fill="none" stroke="#00C853" stroke-width="0.5" opacity="0.2"/>
-
-                <!-- GHOST -->
-                <path d="M36,76 Q36,30 70,30 Q104,30 104,76 L104,116 Q93,104 82,110 Q73,116 70,108 Q67,101 59,108 Q51,116 46,110 Q41,104 36,116 Z"
-                      fill="url(#g4ghost)" filter="url(#f4glow)"/>
-
-                <!-- Highlight -->
-                <ellipse cx="60" cy="58" rx="11" ry="16" fill="rgba(255,255,255,0.15)"/>
-
-                <!-- EYES -->
-                <ellipse cx="55" cy="70" rx="10" ry="12" fill="#000a03"/>
-                <ellipse cx="85" cy="70" rx="10" ry="12" fill="#000a03"/>
-                <circle cx="52" cy="67" r="4" fill="#00E676"/>
-                <circle cx="82" cy="67" r="4" fill="#00E676"/>
-                <circle cx="51" cy="66" r="1.8" fill="white"/>
-                <circle cx="81" cy="66" r="1.8" fill="white"/>
-
-                <!-- SMILE -->
-                <path d="M57,86 Q70,95 83,86" stroke="#000a03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-
-                <!-- BOOK icon on chest -->
-                <rect x="60" y="88" width="20" height="15" rx="2" fill="rgba(0,0,0,0.3)"/>
-                <line x1="70" y1="88" x2="70" y2="103" stroke="#FFD700" stroke-width="1.5"/>
-                <line x1="62" y1="93" x2="68" y2="93" stroke="#FFD700" stroke-width="1"/>
-                <line x1="72" y1="93" x2="78" y2="93" stroke="#FFD700" stroke-width="1"/>
-
-                <!-- LEAVES around -->
-                <path d="M20,40 Q25,28 35,32 Q28,38 20,40Z" fill="#00C853" opacity="0.6"/>
-                <path d="M120,40 Q115,28 105,32 Q112,38 120,40Z" fill="#00E676" opacity="0.5"/>
-                <path d="M15,95 Q18,82 28,86 Q22,92 15,95Z" fill="#FFD700" opacity="0.5"/>
-                <path d="M125,95 Q122,82 112,86 Q118,92 125,95Z" fill="#FFD700" opacity="0.5"/>
-            </svg>
-        </div>
-        <div class="logo-label">Logo Nature Vert-Or</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#00C853,#FFD700);color:#000;" onclick="downloadSVG('logo-4')">⬇ SVG</button>
-    </div>
-
-    <!-- LOGO 5: COMPACT WORDMARK -->
-    <div class="logo-card card-multi" id="logo-5">
-        <div class="svg-wrap">
-            <svg width="280" height="120" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="g5text1" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#FFD700"/>
-                        <stop offset="100%" style="stop-color:#FF6D00"/>
-                    </linearGradient>
-                    <linearGradient id="g5text2" x1="0%" y1="0%" x2="100%" y2="0%">
-                        <stop offset="0%" style="stop-color:#00BCD4"/>
-                        <stop offset="100%" style="stop-color:#00C853"/>
-                    </linearGradient>
-                    <linearGradient id="g5icon" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#FFD700"/>
-                        <stop offset="100%" style="stop-color:#FF6D00"/>
-                    </linearGradient>
-                    <filter id="f5glow">
-                        <feGaussianBlur stdDeviation="2" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                </defs>
-
-                <!-- ICON LEFT -->
-                <rect x="8" y="10" width="80" height="100" rx="18" fill="#1a1a1a" stroke="#FFD700" stroke-width="1.5"/>
-                <!-- Mini ghost inside badge -->
-                <path d="M20,65 Q20,30 48,30 Q76,30 76,65 L76,92 Q70,85 63,88 Q57,93 48,88 Q39,93 33,88 Q27,85 20,92 Z"
-                      fill="url(#g5icon)" filter="url(#f5glow)"/>
-                <ellipse cx="37" cy="62" rx="7" ry="8" fill="#1a1a1a"/>
-                <ellipse cx="59" cy="62" rx="7" ry="8" fill="#1a1a1a"/>
-                <circle cx="35" cy="60" r="2.5" fill="#FFD700"/>
-                <circle cx="57" cy="60" r="2.5" fill="#FFD700"/>
-                <path d="M38,74 Q48,80 58,74" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-                <!-- Cap -->
-                <path d="M34,31 L48,14 L62,31Z" fill="#FF8C00"/>
-                <rect x="30" y="29" width="36" height="4" rx="2" fill="#FFD700"/>
-
-                <!-- TEXT RIGHT -->
-                <text x="100" y="58" font-family="Exo 2, sans-serif" font-weight="900" font-size="42" fill="url(#g5text1)" letter-spacing="-1">Ghost</text>
-                <text x="100" y="96" font-family="Exo 2, sans-serif" font-weight="300" font-size="24" fill="url(#g5text2)" letter-spacing="6">STUDENT</text>
-            </svg>
-        </div>
-        <div class="logo-label">Logo Compact Horizontal</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#00BCD4);color:#000;" onclick="downloadSVG('logo-5')">⬇ SVG</button>
-    </div>
-
-    <!-- LOGO 6: MONOCHROME GOLD -->
-    <div class="logo-card card-gold" id="logo-6">
-        <div class="svg-wrap">
-            <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <radialGradient id="g6" cx="40%" cy="30%" r="70%">
-                        <stop offset="0%" style="stop-color:#FFF5B0"/>
-                        <stop offset="40%" style="stop-color:#FFD700"/>
-                        <stop offset="100%" style="stop-color:#8B6000"/>
-                    </radialGradient>
-                    <filter id="f6">
-                        <feGaussianBlur stdDeviation="3" result="b"/>
-                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-                    </filter>
-                </defs>
-
-                <!-- PREMIUM RING -->
-                <circle cx="100" cy="100" r="96" fill="none" stroke="url(#g6)" stroke-width="3"/>
-                <circle cx="100" cy="100" r="88" fill="none" stroke="#FFD700" stroke-width="0.5" opacity="0.3"/>
-
-                <!-- GHOST – DETAILED -->
-                <path d="M44,108 Q44,44 100,44 Q156,44 156,108 L156,162 Q140,146 124,153 Q113,160 100,152 Q87,145 76,153 Q60,160 44,144 Z"
-                      fill="url(#g6)" filter="url(#f6)"/>
-
-                <!-- Chest plate detail -->
-                <rect x="84" y="122" width="32" height="22" rx="4" fill="rgba(0,0,0,0.25)"/>
-                <text x="100" y="136" font-family="Orbitron, monospace" font-size="8" font-weight="700" fill="#FFD700" text-anchor="middle" letter-spacing="1">GS</text>
-
-                <!-- EYES -->
-                <ellipse cx="78" cy="98" rx="16" ry="18" fill="#0a0800"/>
-                <ellipse cx="122" cy="98" rx="16" ry="18" fill="#0a0800"/>
-                <!-- Iris -->
-                <circle cx="74" cy="94" r="7" fill="#FFD700"/>
-                <circle cx="118" cy="94" r="7" fill="#FFD700"/>
-                <!-- Pupil -->
-                <circle cx="73" cy="93" r="3" fill="#0a0800"/>
-                <circle cx="117" cy="93" r="3" fill="#0a0800"/>
-                <!-- Shine -->
-                <circle cx="71" cy="91" r="1.5" fill="white"/>
-                <circle cx="115" cy="91" r="1.5" fill="white"/>
-
-                <!-- SMILE -->
-                <path d="M80,118 Q100,128 120,118" stroke="#0a0800" stroke-width="4" fill="none" stroke-linecap="round"/>
-
-                <!-- CAP -->
-                <path d="M72,46 L100,16 L128,46Z" fill="#FF8C00"/>
-                <rect x="67" y="43" width="66" height="7" rx="3.5" fill="#FFD700"/>
-                <circle cx="100" cy="16" r="5" fill="#FFD700"/>
-
-                <!-- STARS -->
-                <text x="30" y="62" font-size="16" fill="#FFD700" opacity="0.6">✦</text>
-                <text x="158" y="58" font-size="12" fill="#FFA500" opacity="0.5">✦</text>
-                <text x="25" y="140" font-size="10" fill="#FFD700" opacity="0.5">✦</text>
-                <text x="160" y="145" font-size="14" fill="#FF8C00" opacity="0.5">✦</text>
-
-                <!-- GS TEXT BELOW -->
-                <text x="100" y="188" font-family="Orbitron, monospace" font-weight="900" font-size="12" fill="#FFD700" text-anchor="middle" letter-spacing="8">GHOSTSTUDENT</text>
-            </svg>
-        </div>
-        <div class="logo-label">Logo Premium Or Monochrome</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#8B6000,#FFD700);color:#000;" onclick="downloadSVG('logo-6')">⬇ SVG</button>
-    </div>
+    <div style="display:flex;gap:8px"><button class="btn btn-p btn-w" onclick="addEvt()">Enregistrer</button><button class="btn btn-g" onclick="closeM('m-evt')">Annuler</button></div>
+  </div>
 </div>
 
-<!-- ===== SECTION 2: LOGOS APP / FAVICON ===== -->
-<div class="section-title" style="margin-top:20px;">◆ Versions App Icon / Favicon</div>
-<div class="section-divider"></div>
-
-<div class="logos-grid">
-    <!-- APP ICON 1 -->
-    <div class="logo-card card-gold" id="app-1">
-        <div class="svg-wrap logo-pulse">
-            <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="a1bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#2a1a00"/>
-                        <stop offset="100%" style="stop-color:#0a0800"/>
-                    </linearGradient>
-                    <linearGradient id="a1g" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#FFE566"/>
-                        <stop offset="100%" style="stop-color:#FF6D00"/>
-                    </linearGradient>
-                </defs>
-                <rect width="120" height="120" rx="28" fill="url(#a1bg)" stroke="#FFD700" stroke-width="2"/>
-                <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92 Z" fill="url(#a1g)"/>
-                <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
-                <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
-                <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
-                <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
-                <circle cx="42" cy="58" r="1.5" fill="white"/>
-                <circle cx="70" cy="58" r="1.5" fill="white"/>
-                <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <path d="M45,24 L60,8 L75,24Z" fill="#FF8C00"/>
-                <rect x="41" y="22" width="38" height="5" rx="2.5" fill="#FFD700"/>
-            </svg>
-        </div>
-        <div class="logo-label">App Icon Carré Or</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF6D00);color:#000;" onclick="downloadSVG('app-1')">⬇ 512px</button>
+<div class="mo" id="m-note">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Enregistrer une note</div><button class="md-x" onclick="closeM('m-note')">✕</button></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Matière *</label><select class="fi" id="nn-mat"></select></div>
+      <div class="fg"><label class="fl">Note obtenue /20 *</label><input type="number" class="fi" id="nn-val" min="0" max="20" step="0.5" placeholder="Ex : 14,5"></div>
     </div>
-
-    <!-- APP ICON 2 -->
-    <div class="logo-card card-turq" id="app-2">
-        <div class="svg-wrap logo-pulse" style="animation-delay:0.5s;">
-            <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="a2bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#001a20"/>
-                        <stop offset="100%" style="stop-color:#000a0e"/>
-                    </linearGradient>
-                    <linearGradient id="a2g" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#00E5FF"/>
-                        <stop offset="100%" style="stop-color:#00C853"/>
-                    </linearGradient>
-                </defs>
-                <rect width="120" height="120" rx="28" fill="url(#a2bg)" stroke="#00BCD4" stroke-width="2"/>
-                <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92 Z" fill="url(#a2g)"/>
-                <ellipse cx="46" cy="62" rx="9" ry="10" fill="#000a0e"/>
-                <ellipse cx="74" cy="62" rx="9" ry="10" fill="#000a0e"/>
-                <circle cx="43" cy="59" r="3.5" fill="#00E5FF"/>
-                <circle cx="71" cy="59" r="3.5" fill="#00E5FF"/>
-                <circle cx="42" cy="58" r="1.5" fill="white"/>
-                <circle cx="70" cy="58" r="1.5" fill="white"/>
-                <path d="M46,76 Q60,84 74,76" stroke="#000a0e" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <!-- Antenna tech -->
-                <line x1="60" y1="24" x2="60" y2="10" stroke="#00E5FF" stroke-width="2"/>
-                <circle cx="60" cy="8" r="4" fill="#00E5FF"/>
-            </svg>
-        </div>
-        <div class="logo-label">App Icon Carré Tech</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#00BCD4,#00C853);color:#000;" onclick="downloadSVG('app-2')">⬇ 512px</button>
+    <div class="fg"><label class="fl">Intitulé de l'évaluation</label><input class="fi" id="nn-desc" placeholder="Ex : Contrôle chapitre 3"></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Date</label><input type="date" class="fi" id="nn-date"></div>
+      <div class="fg"><label class="fl">Type</label>
+        <select class="fi" id="nn-type"><option value="controle">Contrôle</option><option value="dm">Devoir maison</option><option value="inter">Interrogation</option><option value="brevet">Brevet blanc</option><option value="autre">Autre</option></select>
+      </div>
     </div>
-
-    <!-- APP ICON 3 – MULTICOLOR -->
-    <div class="logo-card card-multi" id="app-3">
-        <div class="svg-wrap logo-pulse" style="animation-delay:1s;">
-            <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                    <linearGradient id="a3bg" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#1a1000"/>
-                        <stop offset="100%" style="stop-color:#0a0800"/>
-                    </linearGradient>
-                    <linearGradient id="a3g" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" style="stop-color:#FFD700"/>
-                        <stop offset="33%" style="stop-color:#FF6D00"/>
-                        <stop offset="66%" style="stop-color:#D32F2F"/>
-                        <stop offset="100%" style="stop-color:#00BCD4"/>
-                    </linearGradient>
-                </defs>
-                <rect width="120" height="120" rx="28" fill="url(#a3bg)"/>
-                <!-- Rainbow border -->
-                <rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="url(#a3g)" stroke-width="2.5"/>
-                <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92 Z" fill="url(#a3g)"/>
-                <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
-                <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
-                <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
-                <circle cx="71" cy="59" r="3.5" fill="#00BCD4"/>
-                <circle cx="42" cy="58" r="1.5" fill="white"/>
-                <circle cx="70" cy="58" r="1.5" fill="white"/>
-                <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
-                <path d="M45,24 L60,8 L75,24Z" fill="#FF6D00"/>
-                <rect x="41" y="22" width="38" height="5" rx="2.5" fill="#FFD700"/>
-            </svg>
-        </div>
-        <div class="logo-label">App Icon Multicolore</div>
-        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF6D00,#00BCD4);color:#000;" onclick="downloadSVG('app-3')">⬇ 512px</button>
-    </div>
+    <div style="display:flex;gap:8px"><button class="btn btn-p btn-w" onclick="addNote()">Enregistrer</button><button class="btn btn-g" onclick="closeM('m-note')">Annuler</button></div>
+  </div>
 </div>
 
-<!-- ===== SIZE PREVIEW ===== -->
-<div class="section-title" style="margin-top:10px;">◆ Aperçu Tailles</div>
-<div class="section-divider"></div>
-
-<div class="size-preview">
-    <!-- 512px -->
-    <div class="size-item">
-        <svg width="80" height="80" viewBox="0 0 120 120">
-            <defs>
-                <linearGradient id="sp1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
-                <linearGradient id="sp1bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="28" fill="url(#sp1bg)" stroke="#FFD700" stroke-width="2"/>
-            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp1)"/>
-            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
-            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
-            <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
-            <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
-            <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="size-label">512×512</div>
+<div class="mo" id="m-fc">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Nouvelle fiche mémo</div><button class="md-x" onclick="closeM('m-fc')">✕</button></div>
+    <div class="fg"><label class="fl">Question — Recto *</label><textarea class="fi" id="nf-q" rows="3" placeholder="Rédigez la question à mémoriser…"></textarea></div>
+    <div class="fg"><label class="fl">Réponse — Verso *</label><textarea class="fi" id="nf-a" rows="3" placeholder="Rédigez la réponse complète…"></textarea></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Matière *</label><select class="fi" id="nf-mat"></select></div>
+      <div class="fg"><label class="fl">Niveau de maîtrise</label>
+        <select class="fi" id="nf-lvl"><option value="0">À apprendre</option><option value="1">En cours</option><option value="2">Maîtrisé</option></select>
+      </div>
     </div>
-    <!-- 256 -->
-    <div class="size-item">
-        <svg width="56" height="56" viewBox="0 0 120 120">
-            <defs>
-                <linearGradient id="sp2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
-                <linearGradient id="sp2bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="28" fill="url(#sp2bg)" stroke="#FFD700" stroke-width="2"/>
-            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp2)"/>
-            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
-            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
-            <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
-            <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
-            <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="size-label">256×256</div>
-    </div>
-    <!-- 128 -->
-    <div class="size-item">
-        <svg width="36" height="36" viewBox="0 0 120 120">
-            <defs>
-                <linearGradient id="sp3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
-                <linearGradient id="sp3bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="28" fill="url(#sp3bg)" stroke="#FFD700" stroke-width="3"/>
-            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp3)"/>
-            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
-            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
-            <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
-            <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
-            <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
-        </svg>
-        <div class="size-label">128×128</div>
-    </div>
-    <!-- 64 -->
-    <div class="size-item">
-        <svg width="24" height="24" viewBox="0 0 120 120">
-            <defs>
-                <linearGradient id="sp4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
-                <linearGradient id="sp4bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
-            </defs>
-            <rect width="120" height="120" rx="28" fill="url(#sp4bg)" stroke="#FFD700" stroke-width="4"/>
-            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp4)"/>
-            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
-            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
-        </svg>
-        <div class="size-label">64×64</div>
-    </div>
-    <!-- 32 -->
-    <div class="size-item">
-        <svg width="16" height="16" viewBox="0 0 120 120">
-            <rect width="120" height="120" rx="28" fill="#1a1000" stroke="#FFD700" stroke-width="5"/>
-            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="#FFD700"/>
-        </svg>
-        <div class="size-label">32×32</div>
-    </div>
-    <!-- 16 favicon -->
-    <div class="size-item">
-        <svg width="10" height="10" viewBox="0 0 120 120">
-            <rect width="120" height="120" rx="28" fill="#1a1000"/>
-            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="#FFD700"/>
-        </svg>
-        <div class="size-label">16×16 (favicon)</div>
-    </div>
+    <div style="display:flex;gap:8px"><button class="btn btn-p btn-w" onclick="addFC()">Créer la fiche</button><button class="btn btn-g" onclick="closeM('m-fc')">Annuler</button></div>
+  </div>
 </div>
 
-<!-- ===== PALETTE OFFICIELLE ===== -->
-<div class="section-title">◆ Palette Officielle GhostStudent</div>
-<div class="section-divider"></div>
-
-<div style="padding: 0 40px 40px; display:grid; grid-template-columns:repeat(8,1fr); gap:14px; max-width:1400px; margin:0 auto;">
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FFE566,#FFD700,#8B6000);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,215,0,0.2);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#FFD700;letter-spacing:1px;">OR</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FFD700</div>
-    </div>
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FFA500,#FF8C00);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,165,0,0.15);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#FFA500;letter-spacing:1px;">OR FONCÉ</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FF8C00</div>
-    </div>
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FFEB3B,#FFF176);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,235,59,0.15);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#FFEB3B;letter-spacing:1px;">JAUNE</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FFEB3B</div>
-    </div>
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#00E676,#00C853,#1B5E20);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(0,200,83,0.2);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#00C853;letter-spacing:1px;">VERT</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#00C853</div>
-    </div>
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FF5252,#D32F2F,#7F0000);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(211,47,47,0.2);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#FF5252;letter-spacing:1px;">ROUGE</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#D32F2F</div>
-    </div>
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FF9100,#FF6D00,#E65100);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,109,0,0.2);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#FF6D00;letter-spacing:1px;">ORANGE</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FF6D00</div>
-    </div>
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#00E5FF,#00BCD4,#006064);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(0,188,212,0.2);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#00BCD4;letter-spacing:1px;">TURQUOISE</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#00BCD4</div>
-    </div>
-
-    <div style="text-align:center;">
-        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#2a2a2a,#111,#000);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(0,0,0,0.5);"></div>
-        <div style="font-size:0.7rem;font-weight:700;color:#666;letter-spacing:1px;">NOIR</div>
-        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#0A0A0A</div>
-    </div>
+<div class="mo" id="m-nb">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Nouvelle note</div><button class="md-x" onclick="closeM('m-nb')">✕</button></div>
+    <div class="fg"><label class="fl">Titre *</label><input class="fi" id="nnb-t" placeholder="Ex : Formules essentielles de physique"></div>
+    <div class="fg"><label class="fl">Contenu *</label><textarea class="fi" id="nnb-c" rows="7" placeholder="Rédigez le contenu de la note…"></textarea></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-p btn-w" onclick="addNB()">Sauvegarder</button><button class="btn btn-g" onclick="closeM('m-nb')">Annuler</button></div>
+  </div>
 </div>
 
-<!-- ===== EXPORT PANEL ===== -->
-<div class="export-panel">
-    <button class="export-btn" onclick="downloadAll()">⬇ Télécharger tous les logos SVG</button>
-    <button class="export-btn" onclick="copyColors()">🎨 Copier la palette CSS</button>
-    <button class="export-btn" onclick="showBrandGuide()">📋 Guide de marque</button>
-</div>
-
-<!-- BRAND GUIDE MODAL -->
-<div id="brand-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:100;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
-    <div style="background:#111;border:1px solid #333;border-radius:20px;padding:32px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
-            <h2 style="font-family:'Orbitron',monospace;font-size:1rem;letter-spacing:3px;color:#FFD700;">GUIDE DE MARQUE</h2>
-            <button onclick="document.getElementById('brand-modal').style.display='none'" style="background:none;border:1px solid #333;color:#666;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;">✕</button>
-        </div>
-        <div id="brand-content" style="font-size:0.85rem;line-height:1.8;color:#aaa;white-space:pre-wrap;font-family:'Inter',monospace;"></div>
+<div class="mo" id="m-obj">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Nouvel objectif</div><button class="md-x" onclick="closeM('m-obj')">✕</button></div>
+    <div class="fg"><label class="fl">Objectif *</label><input class="fi" id="no-name" placeholder="Ex : Obtenir 14 de moyenne en mathématiques"></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Date cible</label><input type="date" class="fi" id="no-date"></div>
+      <div class="fg"><label class="fl">Catégorie</label>
+        <select class="fi" id="no-cat"><option value="note">Note / Moyenne</option><option value="travail">Temps de travail</option><option value="examen">Examen</option><option value="autre">Autre</option></select>
+      </div>
     </div>
+    <div style="display:flex;gap:8px"><button class="btn btn-p btn-w" onclick="addObj()">Créer l'objectif</button><button class="btn btn-g" onclick="closeM('m-obj')">Annuler</button></div>
+  </div>
 </div>
 
-<div style="height:60px;"></div>
+<div class="mo" id="m-set">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Paramètres du compte</div><button class="md-x" onclick="closeM('m-set')">✕</button></div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Prénom</label><input class="fi" id="s-name" placeholder="Prénom"></div>
+      <div class="fg"><label class="fl">Nom</label><input class="fi" id="s-last" placeholder="Nom de famille"></div>
+    </div>
+    <div class="g g2">
+      <div class="fg"><label class="fl">Niveau scolaire</label>
+        <select class="fi" id="s-lvl"><option>6ème</option><option>5ème</option><option>4ème</option><option selected>3ème</option><option>2nde</option><option>1ère</option><option>Terminale</option></select>
+      </div>
+      <div class="fg"><label class="fl">Objectif quotidien (h)</label><input type="number" class="fi" id="s-goal" value="4" min="1" max="12"></div>
+    </div>
+    <div class="fg"><label class="fl">Établissement scolaire</label><input class="fi" id="s-school" placeholder="Ex : Collège Victor Hugo"></div>
+    <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-p btn-w" onclick="saveSets()">Appliquer les modifications</button></div>
+    <hr class="sep">
+    <div style="margin-bottom:10px"><div style="font-size:.75rem;font-weight:700;margin-bottom:8px;color:var(--text3)">Gestion des données</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-g btn-sm" onclick="exportJSON()">Exporter (JSON)</button><button class="btn btn-g btn-sm" onclick="document.getElementById('imp-f').click()">Importer</button><button class="btn btn-d btn-sm" onclick="confirmReset()">Réinitialiser</button></div>
+    <input type="file" id="imp-f" accept=".json" style="display:none" onchange="importJSON(event)"></div>
+    <hr class="sep">
+    <div style="font-size:.72rem;color:var(--text4);text-align:center">Contact : <a href="mailto:assianael51@gmail.com" style="color:var(--gold);text-decoration:none">assianael51@gmail.com</a></div>
+  </div>
+</div>
+
+<div class="mo" id="m-notif">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Notifications</div><button class="md-x" onclick="closeM('m-notif')">✕</button></div>
+    <div id="notif-list"></div>
+  </div>
+</div>
+
+<div class="mo" id="m-contact">
+  <div class="md">
+    <div class="md-h"><div class="md-t">Nous contacter</div><button class="md-x" onclick="closeM('m-contact')">✕</button></div>
+    <div class="fg"><label class="fl">Votre nom</label><input class="fi" id="ct-name" placeholder="Prénom Nom"></div>
+    <div class="fg"><label class="fl">Votre adresse e-mail</label><input type="email" class="fi" id="ct-email" placeholder="votre@email.com"></div>
+    <div class="fg"><label class="fl">Sujet</label><select class="fi" id="ct-subj"><option>Question sur l'application</option><option>Signalement d'un bug</option><option>Suggestion d'amélioration</option><option>Partenariat</option><option>Autre</option></select></div>
+    <div class="fg"><label class="fl">Message *</label><textarea class="fi" id="ct-msg" rows="5" placeholder="Rédigez votre message…"></textarea></div>
+    <div style="display:flex;gap:8px"><button class="btn btn-p btn-w" onclick="sendContact()">Envoyer le message</button><button class="btn btn-g" onclick="closeM('m-contact')">Annuler</button></div>
+  </div>
+</div>
 
 <script>
-// ===== DOWNLOAD SVG =====
-function downloadSVG(cardId) {
-    const card = document.getElementById(cardId);
-    const svg = card.querySelector('svg');
-    if (!svg) return;
-    const data = new XMLSerializer().serializeToString(svg);
-    const blob = new Blob([data], { type: 'image/svg+xml;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `ghoststudent-logo-${cardId}.svg`;
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast('✅ Logo téléchargé : ' + cardId + '.svg');
+// ============================================================
+// BASE DE DONNÉES LOCALE
+// ============================================================
+const K = 'gs_v2';
+function gDB() { try { const r = localStorage.getItem(K); return r ? JSON.parse(r) : initDB(); } catch(e) { return initDB(); } }
+function sDB(d) { try { localStorage.setItem(K, JSON.stringify(d)); } catch(e) { T('Erreur de sauvegarde','e'); } }
+
+function initDB() {
+  const d = {
+    user: { name:'Alex', last:'Martin', level:'3ème', pts:0, streak:1, goal:4, school:'', created: new Date().toISOString() },
+    mats: [
+      {id:1,name:'Mathématiques',coef:4,col:'#D4A017'},
+      {id:2,name:'Français',coef:4,col:'#0D9B5C'},
+      {id:3,name:'Histoire-Géographie',coef:3,col:'#0097A7'},
+      {id:4,name:'Physique-Chimie',coef:3,col:'#C0392B'},
+      {id:5,name:'Anglais',coef:3,col:'#D35400'}
+    ],
+    tasks: [
+      {id:1,name:'Réviser le théorème de Thalès',mat:'Mathématiques',pri:'high',done:false,date:'',time:45,note:''},
+      {id:2,name:"Rédiger l'introduction de la dissertation",mat:'Français',pri:'medium',done:false,date:'',time:60,note:''},
+      {id:3,name:'Relire le cours sur la Guerre froide',mat:'Histoire-Géographie',pri:'low',done:true,date:'',time:30,note:''},
+      {id:4,name:'Exercices p.45 — circuits électriques',mat:'Physique-Chimie',pri:'medium',done:false,date:'',time:40,note:''}
+    ],
+    notes: [
+      {id:1,mat:'Mathématiques',val:12.5,desc:'Contrôle fonctions',date:'2025-01-10',type:'controle'},
+      {id:2,mat:'Français',val:15,desc:'Dissertation',date:'2025-01-08',type:'dm'},
+      {id:3,mat:'Histoire-Géographie',val:11,desc:'Contrôle Guerre froide',date:'2025-01-06',type:'controle'},
+      {id:4,mat:'Physique-Chimie',val:8.5,desc:'TP Circuits électriques',date:'2025-01-05',type:'controle'},
+      {id:5,mat:'Anglais',val:17,desc:'Compréhension écrite',date:'2025-01-09',type:'inter'},
+      {id:6,mat:'Mathématiques',val:14,desc:'Devoir maison Géométrie',date:'2025-01-12',type:'dm'}
+    ],
+    evts: [
+      {id:1,desc:'Révision Français',day:'Lundi',time:'14:00',type:'revision',mat:'Français'},
+      {id:2,desc:'Exercices Mathématiques',day:'Lundi',time:'16:00',type:'revision',mat:'Mathématiques'},
+      {id:3,desc:'TP Physique-Chimie',day:'Mardi',time:'15:00',type:'revision',mat:'Physique-Chimie'},
+      {id:4,desc:'Contrôle Mathématiques',day:'Vendredi',time:'08:00',type:'controle',mat:'Mathématiques'},
+      {id:5,desc:'Rendu dissertation Français',day:'Jeudi',time:'10:00',type:'devoir',mat:'Français'}
+    ],
+    fcs: [
+      {id:1,q:'Théorème de Thalès — énoncé complet',a:"Si deux droites sont coupées par deux parallèles, les rapports des longueurs des segments correspondants sont égaux : AB/AC = DE/DF",mat:'Mathématiques',lvl:1},
+      {id:2,q:'Date de la prise de la Bastille',a:'14 juillet 1789 — début de la Révolution française',mat:'Histoire-Géographie',lvl:2},
+      {id:3,q:"Loi d'Ohm",a:'U = R × I (Tension = Résistance × Intensité). Unités : Volt, Ohm, Ampère',mat:'Physique-Chimie',lvl:1},
+      {id:4,q:'Past participle of "write"',a:"Written — I have written / He had written",mat:'Anglais',lvl:2}
+    ],
+    nbs: [
+      {id:1,title:'Formules mathématiques essentielles',content:"Théorème de Pythagore : a² + b² = c²\nAire cercle : πr²\nPérimètre cercle : 2πr\nAire rectangle : l × L",date:'2025-01-13'}
+    ],
+    objs: [
+      {id:1,name:'Obtenir 14 de moyenne en mathématiques',date:'2025-06-30',prog:45,cat:'note'},
+      {id:2,name:"Terminer le programme d'histoire",date:'2025-05-15',prog:55,cat:'travail'}
+    ],
+    fSess:0, fTime:0, qDone:0, qOk:0
+  };
+  sDB(d); return d;
 }
 
-// ===== COPY LOGO =====
-function copyLogo(cardId) {
-    const card = document.getElementById(cardId);
-    const svg = card.querySelector('svg');
-    if (!svg) return;
-    const data = new XMLSerializer().serializeToString(svg);
-    navigator.clipboard.writeText(data).then(() => {
-        showToast('⎘ Code SVG copié dans le presse-papier !');
-    }).catch(() => {
-        showToast('❌ Copie non disponible dans ce navigateur', 'error');
-    });
+let db = gDB();
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+const PT = {
+  dash:'Tableau de bord', plan:'Planning hebdomadaire', mat:'Matières',
+  notes:'Relevé de notes', quiz:'Évaluation', flash:'Fiches mémo',
+  ia:'Assistant pédagogique IA', focus:'Mode concentration', nb:'Bloc-notes',
+  obj:'Objectifs', sim:'Simulateur de moyenne', profil:'Mon profil'
+};
+
+function nav(p, btn) {
+  document.querySelectorAll('.pg').forEach(e => e.classList.remove('act'));
+  document.querySelectorAll('.sb-btn').forEach(b => b.classList.remove('act'));
+  const el = document.getElementById('pg-' + p);
+  if (el) el.classList.add('act');
+  if (btn) btn.classList.add('act');
+  document.getElementById('tb-t').textContent = PT[p] || p;
+  render(p);
 }
 
-// ===== DOWNLOAD ALL =====
-function downloadAll() {
-    const cards = ['logo-hero', 'logo-1', 'logo-2', 'logo-3', 'logo-4', 'logo-5', 'logo-6', 'app-1', 'app-2', 'app-3'];
-    let delay = 0;
-    cards.forEach(id => {
-        setTimeout(() => downloadSVG(id), delay);
-        delay += 400;
-    });
-    showToast('📦 Téléchargement de tous les logos en cours...');
+function render(p) {
+  db = gDB();
+  const map = {dash:rDash,plan:rPlan,mat:rMat,notes:rNotes,quiz:rQuiz,flash:rFlash,ia:rIA,focus:rFocus,nb:rNB,obj:rObj,sim:rSim,profil:rProfil};
+  if (map[p]) map[p]();
 }
 
-// ===== COPY COLORS =====
-function copyColors() {
-    const css = `:root {
-  /* ===== PALETTE GHOSTSTUDENT ===== */
-  --gs-gold:        #FFD700; /* Or principal */
-  --gs-gold-dark:   #FF8C00; /* Or foncé */
-  --gs-gold-light:  #FFE566; /* Or clair */
-  --gs-yellow:      #FFEB3B; /* Jaune */
-  --gs-green:       #00C853; /* Vert */
-  --gs-green-light: #00E676; /* Vert clair */
-  --gs-green-dark:  #1B5E20; /* Vert foncé */
-  --gs-red:         #D32F2F; /* Rouge */
-  --gs-red-light:   #FF5252; /* Rouge clair */
-  --gs-orange:      #FF6D00; /* Orange */
-  --gs-orange-light:#FF9100; /* Orange clair */
-  --gs-turquoise:   #00BCD4; /* Turquoise */
-  --gs-turq-light:  #00E5FF; /* Turquoise clair */
-  --gs-turq-dark:   #006064; /* Turquoise foncé */
-  --gs-black:       #0A0A0A; /* Noir principal */
-  --gs-black2:      #1A1A1A; /* Noir carte */
-  
-  /* Gradients */
-  --gs-gradient-hero:    linear-gradient(135deg, #FFD700, #FF6D00, #D32F2F, #00BCD4);
-  --gs-gradient-gold:    linear-gradient(135deg, #FFE566, #FFD700, #FF8C00);
-  --gs-gradient-fire:    linear-gradient(135deg, #D32F2F, #FF5252, #FF6D00, #FFD700);
-  --gs-gradient-nature:  linear-gradient(135deg, #FFD700, #00E676, #00C853);
-  --gs-gradient-tech:    linear-gradient(135deg, #00E5FF, #00BCD4, #00C853);
-}`;
-    navigator.clipboard.writeText(css).then(() => {
-        showToast('🎨 Palette CSS copiée !');
-    }).catch(() => {
-        showToast('❌ Copie non disponible', 'error');
-    });
+// ============================================================
+// TOASTS
+// ============================================================
+function T(m, t='i') {
+  const c = document.getElementById('toasts');
+  const e = document.createElement('div');
+  e.className = `toast t${t}`;
+  e.innerHTML = `<span>${m}</span><span class="t-x" onclick="this.parentElement.classList.add('out');setTimeout(()=>this.parentElement.remove(),280)">✕</span>`;
+  c.appendChild(e);
+  setTimeout(() => { e.classList.add('out'); setTimeout(() => e.remove(), 280); }, 3800);
 }
 
-// ===== BRAND GUIDE =====
-function showBrandGuide() {
-    const guide = `GHOSTSTUDENT — GUIDE DE MARQUE
-══════════════════════════════
-
-🎨 COULEURS OFFICIELLES
-━━━━━━━━━━━━━━━━━━━━
-• Or principal    → #FFD700
-• Or foncé        → #FF8C00
-• Jaune           → #FFEB3B
-• Vert            → #00C853
-• Rouge           → #D32F2F
-• Orange          → #FF6D00
-• Turquoise       → #00BCD4
-• Noir            → #0A0A0A
-
-✍️ TYPOGRAPHIES
-━━━━━━━━━━━━━
-• Logo principal  → Exo 2 (900)
-• Titres          → Inter (800)
-• Corps           → Inter (400/500)
-• Accent/Badge    → Orbitron (700)
-
-📐 RÈGLES D'USAGE
-━━━━━━━━━━━━━━━
-• Fond recommandé : #0A0A0A (noir) ou blanc
-• Ne jamais déformer le logo
-• Espace minimum autour du logo : 20% de sa taille
-• Ne jamais changer les couleurs des yeux du fantôme
-
-🚫 INTERDITS
-━━━━━━━━━━
-• Fond coloré trop proche des couleurs du logo
-• Rotation ou distorsion du ghost
-• Texte sur l'icône fantôme
-• Utilisation sans fond sombre ou blanc
-
-✅ CAS D'USAGE
-━━━━━━━━━━━━
-• App mobile        → App Icon Carré (512×512)
-• Web / Site        → Logo Horizontal Complet
-• Favicon           → 32×32 or 16×16
-• Print / Affiche   → Logo Premium Or Mono
-• Réseaux sociaux   → App Icon 512×512
-
-🎯 POSITIONNEMENT
-━━━━━━━━━━━━━━━
-GhostStudent est un coach scolaire IA
-destiné aux collégiens, lycéens et étudiants.
-Ton : Motivant, moderne, bienveillant, intelligent.
-
-© 2025 GhostStudent · Tous droits réservés`;
-
-    document.getElementById('brand-content').textContent = guide;
-    document.getElementById('brand-modal').style.display = 'flex';
+// ============================================================
+// MODALS
+// ============================================================
+function openM(id) {
+  document.getElementById(id).classList.add('op');
+  populateSel();
 }
+function closeM(id) { document.getElementById(id).classList.remove('op'); }
 
-// ===== TOAST =====
-function showToast(msg, type = 'success') {
-    const t = document.createElement('div');
-    t.style.cssText = `
-        position:fixed;bottom:30px;right:30px;z-index:999;
-        padding:14px 22px;border-radius:12px;
-        font-size:0.83rem;font-weight:600;font-family:Inter,sans-serif;
-        background:${type === 'error' ? '#D32F2F' : 'linear-gradient(135deg,#FFD700,#FF6D00)'};
-        color:${type === 'error' ? 'white' : '#000'};
-        box-shadow:0 8px 32px rgba(255,215,0,0.25);
-        animation:toastIn 0.4s cubic-bezier(0.4,0,0.2,1);
-        backdrop-filter:blur(10px);
-        border:1px solid rgba(255,255,255,0.1);
-        max-width:320px;`;
-    t.textContent = msg;
-
-    const style = document.createElement('style');
-    style.textContent = `@keyframes toastIn{from{transform:translateY(20px) scale(0.9);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}`;
-    document.head.appendChild(style);
-
-    document.body.appendChild(t);
-    setTimeout(() => { t.style.opacity='0'; t.style.transform='translateY(10px)'; t.style.transition='all 0.3s'; setTimeout(()=>t.remove(),300); }, 3000);
-}
-
-// ===== CLOSE BRAND MODAL =====
-document.getElementById('brand-modal').addEventListener('click', function(e) {
-    if (e.target === this) this.style.display = 'none';
+document.querySelectorAll('.mo').forEach(o => {
+  o.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('op'); });
 });
 
-// ===== HOVER EFFECTS =====
-document.querySelectorAll('.logo-card').forEach(card => {
-    card.addEventListener('mouseenter', function() {
-        this.style.transform = 'translateY(-8px) scale(1.01)';
-    });
-    card.addEventListener('mouseleave', function() {
-        this.style.transform = 'translateY(0) scale(1)';
-    });
-});
+function populateSel() {
+  ['nt-mat','nn-mat','nf-mat','ne-mat'].forEach(id => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const extra = id === 'ne-mat' ? '<option value="">— Aucune —</option>' : '';
+    el.innerHTML = extra + db.mats.map(m => `<option value="${m.name}">${m.name}</option>`).join('');
+  });
+  // Pre-fill settings
+  const sn = document.getElementById('s-name');
+  if (sn && !sn.value) {
+    sn.value = db.user.name;
+    document.getElementById('s-last').value = db.user.last;
+    document.getElementById('s-lvl').value = db.user.level;
+    document.getElementById('s-goal').value = db.user.goal;
+    const sc = document.getElementById('s-school');
+    if (sc) sc.value = db.user.school || '';
+  }
+}
+
+// ============================================================
+// UTILS
+// ============================================================
+function avgs() {
+  return db.mats.map(m => {
+    const ns = db.notes.filter(n => n.mat === m.name);
+    const avg = ns.length ? ns.reduce((s,n) => s+n.val, 0) / ns.length : 0;
+    return { name:m.name, avg, cnt:ns.length, coef:m.coef, col:m.col };
+  }).filter(a => a.cnt > 0);
+}
+
+function noteColor(v) {
+  if (v >= 14) return 'var(--green-l)';
+  if (v >= 10) return 'var(--gold-l)';
+  return 'var(--red-l)';
+}
+
+function noteClass(v) {
+  if (v >= 14) return 'note-high';
+  if (v >= 10) return 'note-mid';
+  return 'note-low';
+}
+
+function fmtDate(d) {
+  if (!d) return '—';
+  try { return new Date(d).toLocaleDateString('fr-FR'); } catch(e) { return d; }
+}
+
+function lvlCalc() { return Math.floor(db.user.pts / 200) + 1; }
+function xpPct() { return ((db.user.pts % 200) / 200 * 100).toFixed(0); }
+
+function updSB() {
+  const lvl = lvlCalc();
+  document.getElementById('sb-un').textContent = `${db.user.name} ${db.user.last}`;
+  document.getElementById('sb-ul').textContent = `${db.user.level} · Niveau ${lvl}`;
+  document.getElementById('sb-av').textContent = db.user.name.charAt(0).toUpperCase();
+  document.getElementById('evt-cnt').textContent = db.evts.length;
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function rDash() {
+  const el = document.getElementById('pg-dash');
+  const av = avgs();
+  const gAvg = av.length ? (av.reduce((s,a) => s+a.avg*a.coef,0) / av.reduce((s,a) => s+a.coef,0)).toFixed(2) : '—';
+  const pending = db.tasks.filter(t => !t.done).length;
+  const done = db.tasks.filter(t => t.done).length;
+  const lvl = lvlCalc();
+  const todayEvts = db.evts.filter(e => {
+    const d = new Date().getDay();
+    const days = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+    return e.day === days[d];
+  });
+
+  el.innerHTML = `
+  <div style="background:linear-gradient(135deg,rgba(212,160,23,.12),rgba(211,84,0,.07));border:1px solid rgba(212,160,23,.18);border-radius:var(--rl);padding:24px;margin-bottom:18px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-30px;right:-30px;width:160px;height:160px;border-radius:50%;background:rgba(212,160,23,.04);pointer-events:none"></div>
+    <h1 style="font-size:1.25rem;font-weight:800;margin-bottom:3px">Bonjour, ${db.user.name}</h1>
+    <p style="color:var(--text3);font-size:.82rem;margin-bottom:14px">${pending} tâche${pending!==1?'s':''} en attente · Moyenne générale : <strong style="color:var(--gold)">${gAvg}/20</strong>${db.user.school ? ' · '+db.user.school : ''}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <div style="background:rgba(0,0,0,.25);border-radius:8px;padding:8px 14px;text-align:center;min-width:70px"><div style="font-size:1rem;font-weight:800;color:var(--gold)">${db.user.streak}</div><div style="font-size:.6rem;color:var(--text4)">Jours d'affilée</div></div>
+      <div style="background:rgba(0,0,0,.25);border-radius:8px;padding:8px 14px;text-align:center;min-width:70px"><div style="font-size:1rem;font-weight:800;color:var(--gold-l)">${db.user.pts}</div><div style="font-size:.6rem;color:var(--text4)">Points</div></div>
+      <div style="background:rgba(0,0,0,.25);border-radius:8px;padding:8px 14px;text-align:center;min-width:70px"><div style="font-size:1rem;font-weight:800;color:var(--green-l)">Niv. ${lvl}</div><div style="font-size:.6rem;color:var(--text4)">Niveau</div></div>
+      <div style="background:rgba(0,0,0,.25);border-radius:8px;padding:8px 14px;text-align:center;min-width:70px"><div style="font-size:1rem;font-weight:800;color:var(--turq-l)">${db.fSess}</div><div style="font-size:.6rem;color:var(--text4)">Sessions focus</div></div>
+    </div>
+  </div>
+
+  <div class="g g4" style="margin-bottom:18px">
+    <div class="sc"><div class="sc-v" style="color:var(--gold)">${db.mats.length}</div><div class="sc-l">Matières suivies</div><div class="sc-ch sc-up">Actives</div></div>
+    <div class="sc"><div class="sc-v" style="color:var(--green)">${done}</div><div class="sc-l">Tâches complétées</div><div class="sc-ch sc-up">${pending} restantes</div></div>
+    <div class="sc"><div class="sc-v" style="color:var(--turq)">${Math.floor(db.fTime/60)}h${String(db.fTime%60).padStart(2,'0')}</div><div class="sc-l">Temps de concentration</div><div class="sc-ch sc-up">Total cumulé</div></div>
+    <div class="sc"><div class="sc-v" style="color:var(--orange)">${db.qDone>0?Math.round(db.qOk/db.qDone*100):0}%</div><div class="sc-l">Réussite aux évaluations</div><div class="sc-ch ${db.qDone>0?(db.qOk/db.qDone>=.7?'sc-up':'sc-dn'):'sc-up'}">${db.qDone} questions</div></div>
+  </div>
+
+  <div class="g g2" style="margin-bottom:18px">
+    <div class="c">
+      <div class="c-head"><div class="c-title">Tâches du jour</div><div class="c-act" onclick="openM('m-task')">+ Ajouter</div></div>
+      <div id="d-tasks"></div>
+    </div>
+    <div class="c">
+      <div class="c-head"><div class="c-title">Progression par matière</div><div class="c-act" onclick="nav('mat')">Voir tout</div></div>
+      <div id="d-prog"></div>
+    </div>
+  </div>
+
+  <div class="g g2">
+    <div class="c">
+      <div class="c-head"><div class="c-title">Activité hebdomadaire</div></div>
+      <div class="mini-ch" id="d-chart"></div>
+      <div class="ch-lbl" id="d-chart-l"></div>
+      ${todayEvts.length ? `<div style="margin-top:12px;border-top:1px solid var(--border);padding-top:10px"><div style="font-size:.72rem;font-weight:700;color:var(--text3);margin-bottom:6px">Aujourd'hui</div>${todayEvts.map(e=>`<div style="font-size:.78rem;padding:5px 0;border-bottom:1px solid var(--border);display:flex;justify-content:space-between"><span>${e.desc}</span><span style="color:var(--text4)">${e.time}</span></div>`).join('')}</div>` : ''}
+    </div>
+    <div class="c">
+      <div class="c-head"><div class="c-title">Alertes intelligentes</div></div>
+      <div id="d-alerts"></div>
+    </div>
+  </div>`;
+
+  // Render tasks
+  const priC = {high:'var(--red)',medium:'var(--gold)',low:'var(--green)'};
+  const priL = {high:'Haute',medium:'Moy.',low:'Basse'};
+  const priBd = {high:'bd-red',medium:'bd-gold',low:'bd-green'};
+  const tl = document.getElementById('d-tasks');
+  const visibleTasks = db.tasks.slice(0, 6);
+  tl.innerHTML = visibleTasks.length ? visibleTasks.map(t =>
+    `<div class="tk${t.done?' done':''}" id="tk-${t.id}">
+      <div class="tk-pr" style="background:${priC[t.pri]}"></div>
+      <div class="tk-ck${t.done?' dn':''}" onclick="togTask(${t.id})">${t.done?'✓':''}</div>
+      <div class="tk-i">
+        <div class="tk-n">${t.name}</div>
+        <div class="tk-m">${t.mat}${t.time?' · '+t.time+' min':''}${t.note?' · '+t.note:''}</div>
+      </div>
+      <span class="bd ${priBd[t.pri]}">${priL[t.pri]}</span>
+      <span class="tk-del" onclick="delTask(${t.id})">✕</span>
+    </div>`
+  ).join('') + (db.tasks.length > 6 ? `<div style="text-align:center;font-size:.72rem;color:var(--text4);padding:6px">+${db.tasks.length-6} autres tâches</div>` : '')
+  : `<div class="emp"><div class="emp-i">○</div><h3>Aucune tâche</h3><p>Ajoutez des tâches pour organiser votre travail</p><button class="btn btn-p btn-sm" onclick="openM('m-task')">Créer une tâche</button></div>`;
+
+  // Render progress
+  const av2 = avgs();
+  const pl = document.getElementById('d-prog');
+  pl.innerHTML = av2.length ? av2.map(a => {
+    const pct = (a.avg/20)*100;
+    const col = pct>=70?'var(--green)':pct>=50?'var(--gold)':'var(--red)';
+    return `<div style="margin-bottom:13px">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-weight:600;font-size:.82rem">${a.name}</span>
+        <span style="color:${col};font-weight:700;font-size:.86rem">${a.avg.toFixed(1)}/20</span>
+      </div>
+      <div class="prog" style="margin-top:4px"><div class="prog-f" style="width:${pct}%;background:${col}"></div></div>
+    </div>`;
+  }).join('') : `<div class="emp"><div class="emp-i">○</div><h3>Aucune note</h3><p>Enregistrez vos notes pour voir la progression</p><button class="btn btn-p btn-sm" onclick="openM('m-note')">Ajouter une note</button></div>`;
+
+  // Weekly chart
+  const weekData = [120,90,150,80,110,60,40];
+  const weekDays = ['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'];
+  const mx = Math.max(...weekData);
+  document.getElementById('d-chart').innerHTML = weekData.map(v =>
+    `<div class="ch-bar" style="height:${(v/mx)*100}%;background:linear-gradient(to top,var(--gold-d),var(--gold))"><div class="ch-tip">${v} min</div></div>`
+  ).join('');
+  document.getElementById('d-chart-l').innerHTML = weekDays.map(d => `<span>${d}</span>`).join('');
+
+  // Alerts
+  const al = document.getElementById('d-alerts');
+  let ah = '';
+  avgs().forEach(a => {
+    if (a.avg < 10) ah += `<div class="al al-d"><div class="al-t" style="color:var(--red)">Alerte — ${a.name}</div><div class="al-b">Moyenne de ${a.avg.toFixed(1)}/20. Des révisions intensives sont recommandées.</div></div>`;
+    else if (a.avg < 13) ah += `<div class="al al-w"><div class="al-t" style="color:var(--gold)">Attention — ${a.name}</div><div class="al-b">Moyenne de ${a.avg.toFixed(1)}/20. Un travail régulier permettrait de progresser.</div></div>`;
+    else ah += `<div class="al al-s"><div class="al-t" style="color:var(--green)">Maîtrisé — ${a.name}</div><div class="al-b">Moyenne de ${a.avg.toFixed(1)}/20. Résultats satisfaisants, continuez.</div></div>`;
+  });
+  if (!ah) ah = `<div class="emp"><div class="emp-i">○</div><p>Aucune alerte active</p></div>`;
+  al.innerHTML = ah;
+  updSB();
+}
+
+// ============================================================
+// TASKS
+// ============================================================
+function togTask(id) {
+  const t = db.tasks.find(x => x.id === id);
+  if (!t) return;
+  t.done = !t.done;
+  if (t.done) { db.user.pts += 20; T('Tâche complétée — +20 points','s'); }
+  else { db.user.pts = Math.max(0, db.user.pts-20); T('Tâche réactivée','w'); }
+  sDB(db); rDash();
+}
+function delTask(id) {
+  if (!confirm('Supprimer cette tâche ?')) return;
+  db.tasks = db.tasks.filter(t => t.id !== id);
+  sDB(db); rDash(); T('Tâche supprimée','w');
+}
+function addTask() {
+  const name = document.getElementById('nt-name').value.trim();
+  if (!name) return T("Veuillez saisir l'intitulé de la tâche",'e');
+  const matSel = document.getElementById('nt-mat');
+  if (!matSel.value && db.mats.length) return T('Veuillez sélectionner une matière','e');
+  db.tasks.push({
+    id: Date.now(), name, mat: matSel.value || 'Général',
+    pri: document.getElementById('nt-pri').value, done: false,
+    date: document.getElementById('nt-date').value,
+    time: parseInt(document.getElementById('nt-time').value)||30,
+    note: document.getElementById('nt-note').value.trim()
+  });
+  sDB(db); closeM('m-task');
+  document.getElementById('nt-name').value = '';
+  document.getElementById('nt-note').value = '';
+  rDash(); T('Tâche enregistrée avec succès','s');
+}
+
+// ============================================================
+// PLANNING
+// ============================================================
+function rPlan() {
+  const el = document.getElementById('pg-plan');
+  const days = ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'];
+  const tc = {revision:'var(--turq)',controle:'var(--red)',devoir:'var(--gold)',cours:'var(--green)',autre:'var(--text4)'};
+  const tl = {revision:'Révision',controle:'Contrôle',devoir:'Devoir',cours:'Cours',autre:'Autre'};
+
+  el.innerHTML = `
+  <div class="pg-head"><h1>Planning hebdomadaire</h1><p>Organisation de votre semaine et gestion des échéances</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-p" onclick="openM('m-evt')">+ Ajouter un événement</button>
+    <button class="btn btn-t" onclick="genPlan()">Planification automatique (IA)</button>
+    <button class="btn btn-g" onclick="expPlan()">Exporter le planning</button>
+    <button class="btn btn-g" onclick="clearPlan()">Réinitialiser</button>
+  </div>
+  <div class="g g2">
+    ${days.map(day => {
+      const evts = db.evts.filter(e => e.day===day).sort((a,b) => a.time.localeCompare(b.time));
+      return `<div class="c">
+        <div class="c-head">
+          <div class="c-title">${day}</div>
+          <span class="bd bd-gray">${evts.length} événement${evts.length!==1?'s':''}</span>
+        </div>
+        ${evts.length ? evts.map(e => `
+          <div style="padding:9px 12px;background:var(--bg2);border-radius:8px;margin-bottom:5px;font-size:.8rem;display:flex;justify-content:space-between;align-items:center;border-left:3px solid ${tc[e.type]||'var(--turq)'}">
+            <div>
+              <div style="font-weight:600">${e.desc}</div>
+              <div style="font-size:.68rem;color:var(--text4);margin-top:1px">${e.mat||''} ${e.mat?'·':''} <span style="color:${tc[e.type]}">${tl[e.type]||e.type}</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+              <span class="bd bd-gold">${e.time}</span>
+              <span class="tk-del" onclick="delEvt(${e.id})">✕</span>
+            </div>
+          </div>`).join('') :
+          `<div style="color:var(--text4);font-size:.78rem;padding:10px 0;text-align:center">Aucun événement planifié</div>`}
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function addEvt() {
+  const d = document.getElementById('ne-desc').value.trim();
+  if (!d) return T('Veuillez saisir une description','e');
+  db.evts.push({
+    id: Date.now(), desc: d,
+    day: document.getElementById('ne-day').value,
+    time: document.getElementById('ne-time').value,
+    type: document.getElementById('ne-type').value,
+    mat: document.getElementById('ne-mat').value
+  });
+  sDB(db); closeM('m-evt');
+  document.getElementById('ne-desc').value = '';
+  rPlan(); T('Événement ajouté','s');
+}
+function delEvt(id) {
+  db.evts = db.evts.filter(e => e.id!==id);
+  sDB(db); rPlan(); T('Événement supprimé','w');
+}
+function clearPlan() {
+  if (!confirm('Supprimer tous les événements du planning ?')) return;
+  db.evts = []; sDB(db); rPlan(); T('Planning réinitialisé','w');
+}
+function genPlan() {
+  T("Analyse des résultats en cours…",'i');
+  setTimeout(() => {
+    const av = avgs();
+    const weak = av.filter(a => a.avg < 12).map(a => a.name);
+    if (weak.length) {
+      const jours = ['Lundi','Mardi','Mercredi','Jeudi'];
+      const heures = ['14:00','15:30','16:00','17:00'];
+      weak.forEach((m, i) => {
+        db.evts.push({id:Date.now()+i, desc:`Révision ${m}`, day:jours[i%4], time:heures[i%4], type:'revision', mat:m});
+      });
+      sDB(db); rPlan(); T(`Planning optimisé — focus sur : ${weak.join(', ')}`,'s');
+    } else {
+      T("Toutes vos moyennes sont satisfaisantes",'s');
+    }
+  }, 1200);
+}
+function expPlan() {
+  let txt = '=== PLANNING GHOSTSTUDENT ===\n\n';
+  ['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'].forEach(d => {
+    const evts = db.evts.filter(e => e.day===d);
+    txt += `▌ ${d}\n`;
+    if (evts.length) evts.forEach(e => txt += `  ${e.time}  ${e.desc}${e.mat?' ('+e.mat+')':''}\n`);
+    else txt += '  Rien de planifié\n';
+    txt += '\n';
+  });
+  txt += `\nGénéré par GhostStudent · assianael51@gmail.com\n`;
+  const b = new Blob([txt], {type:'text/plain;charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = `planning_ghoststudent.txt`;
+  a.click(); T('Planning exporté','s');
+}
+
+// ============================================================
+// MATIÈRES
+// ============================================================
+function rMat() {
+  const el = document.getElementById('pg-mat');
+  const av = avgs();
+  el.innerHTML = `
+  <div class="pg-head"><h1>Matières</h1><p>Suivi détaillé des résultats et prédictions par matière</p></div>
+  <div style="margin-bottom:18px"><button class="btn btn-p" onclick="openM('m-mat')">+ Ajouter une matière</button></div>
+  <div class="g g3">
+    ${db.mats.map(m => {
+      const a = av.find(x => x.name===m.name);
+      const avg = a ? a.avg : 0;
+      const cnt = a ? a.cnt : 0;
+      const pct = (avg/20)*100;
+      const col = pct>=70?'var(--green)':pct>=50?'var(--gold)':'var(--red)';
+      const pred = avg > 0 ? Math.min(20, avg + 1.2).toFixed(1) : null;
+      return `<div class="c" style="position:relative;overflow:hidden">
+        <div style="width:3px;height:100%;background:${m.col};position:absolute;left:0;top:0;border-radius:var(--rl) 0 0 var(--rl)"></div>
+        <div style="padding-left:8px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px">
+            <div style="font-weight:700;font-size:.92rem">${m.name}</div>
+            <span class="bd bd-gray">Coef. ${m.coef}</span>
+          </div>
+          <div style="display:flex;align-items:baseline;gap:4px;margin-bottom:10px">
+            <span style="font-size:1.7rem;font-weight:800;color:${avg>0?col:'var(--text4)'}">${avg>0?avg.toFixed(1):'—'}</span>
+            <span style="font-size:.8rem;color:var(--text4)">/20</span>
+          </div>
+          <div class="prog" style="margin-bottom:10px"><div class="prog-f" style="width:${pct}%;background:${col}"></div></div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px">
+            ${cnt ? `<span class="bd bd-gold">${cnt} note${cnt>1?'s':''}</span>` : '<span class="bd bd-gray">Aucune note</span>'}
+            ${pred ? `<span class="bd bd-green">Préd. ~${pred}</span>` : ''}
+          </div>
+          <button class="btn btn-g btn-sm btn-w" onclick="delMat(${m.id})">Supprimer</button>
+        </div>
+      </div>`;
+    }).join('')}
+    <div class="c" style="display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px dashed var(--border);min-height:180px" onclick="openM('m-mat')">
+      <div style="text-align:center;color:var(--text4)"><div style="font-size:1.5rem;margin-bottom:5px">+</div><div style="font-weight:600;font-size:.8rem">Nouvelle matière</div></div>
+    </div>
+  </div>`;
+}
+function addMat() {
+  const name = document.getElementById('nm-name').value.trim();
+  if (!name) return T('Veuillez saisir le nom de la matière','e');
+  if (db.mats.find(m => m.name.toLowerCase()===name.toLowerCase())) return T('Cette matière existe déjà','e');
+  db.mats.push({id:Date.now(), name, coef:parseInt(document.getElementById('nm-coef').value)||3, col:document.getElementById('nm-col').value});
+  sDB(db); closeM('m-mat');
+  document.getElementById('nm-name').value='';
+  rMat(); T(`${name} ajouté`,'s');
+}
+function delMat(id) {
+  const m = db.mats.find(x => x.id===id);
+  if (!m) return;
+  if (!confirm(`Supprimer "${m.name}" ? Toutes les notes associées seront perdues.`)) return;
+  db.mats = db.mats.filter(x => x.id!==id);
+  db.notes = db.notes.filter(n => n.mat!==m.name);
+  db.tasks = db.tasks.filter(t => t.mat!==m.name);
+  sDB(db); rMat(); T(`${m.name} supprimé`,'w');
+}
+
+// ============================================================
+// NOTES
+// ============================================================
+function rNotes() {
+  const el = document.getElementById('pg-notes');
+  const av = avgs();
+  const sorted = [...db.notes].sort((a,b) => new Date(b.date)-new Date(a.date));
+  const typeL = {controle:'Contrôle',dm:'DM',inter:'Interrogation',brevet:'Brevet blanc',autre:'Autre'};
+
+  el.innerHTML = `
+  <div class="pg-head"><h1>Relevé de notes</h1><p>Historique complet de vos évaluations et calcul des moyennes</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-p" onclick="openM('m-note')">+ Enregistrer une note</button>
+    <button class="btn btn-g" onclick="expNotes()">Exporter le relevé</button>
+  </div>
+  <div class="g g2">
+    <div class="c">
+      <div class="c-head"><div class="c-title">Historique des évaluations</div><span class="bd bd-gray">${db.notes.length} note${db.notes.length!==1?'s':''}</span></div>
+      ${sorted.length ? sorted.map(n => `
+        <div class="ne">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:600;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${n.desc}</div>
+            <div style="font-size:.68rem;color:var(--text4);margin-top:1px">${n.mat} · ${fmtDate(n.date)} · ${typeL[n.type]||n.type}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+            <span class="ne-v" style="color:${noteColor(n.val)}">${n.val}</span>
+            <span class="ne-del" onclick="delNote(${n.id})">✕</span>
+          </div>
+        </div>`).join('') :
+        `<div class="emp"><div class="emp-i">○</div><h3>Aucune note</h3><p>Enregistrez vos résultats d'évaluation</p><button class="btn btn-p btn-sm" onclick="openM('m-note')">Ajouter</button></div>`}
+    </div>
+    <div class="c">
+      <div class="c-head"><div class="c-title">Moyennes par matière</div></div>
+      ${av.length ? av.map(a => {
+        const pct = (a.avg/20)*100;
+        const col = pct>=70?'var(--green)':pct>=50?'var(--gold)':'var(--red)';
+        return `<div style="margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span style="font-weight:600;font-size:.84rem">${a.name}</span>
+            <div style="display:flex;align-items:center;gap:6px">
+              <span style="color:var(--text4);font-size:.68rem">Coef.${a.coef}</span>
+              <span style="color:${col};font-weight:800;font-size:.95rem">${a.avg.toFixed(2)}</span>
+            </div>
+          </div>
+          <div class="prog" style="margin-top:4px"><div class="prog-f" style="width:${pct}%;background:${col}"></div></div>
+          <div style="font-size:.68rem;color:var(--text4);margin-top:2px">${a.cnt} évaluation${a.cnt>1?'s':''}</div>
+        </div>`;
+      }).join('') :
+      `<div class="emp"><div class="emp-i">○</div><p>Ajoutez des notes pour calculer les moyennes</p></div>`}
+    </div>
+  </div>`;
+}
+function addNote() {
+  const v = parseFloat(document.getElementById('nn-val').value);
+  if (isNaN(v)||v<0||v>20) return T('Note invalide — saisissez une valeur entre 0 et 20','e');
+  const mat = document.getElementById('nn-mat').value;
+  if (!mat) return T('Veuillez sélectionner une matière','e');
+  db.notes.push({
+    id: Date.now(), mat, val: v,
+    desc: document.getElementById('nn-desc').value.trim() || mat,
+    date: document.getElementById('nn-date').value || new Date().toISOString().split('T')[0],
+    type: document.getElementById('nn-type').value
+  });
+  db.user.pts += 5;
+  sDB(db); closeM('m-note');
+  document.getElementById('nn-desc').value='';
+  document.getElementById('nn-val').value='';
+  rNotes(); T(`Note de ${v}/20 enregistrée — +5 points`,'s');
+}
+function delNote(id) {
+  if (!confirm('Supprimer cette note ?')) return;
+  db.notes = db.notes.filter(n => n.id!==id);
+  sDB(db); rNotes(); T('Note supprimée','w');
+}
+function expNotes() {
+  const av = avgs();
+  let csv = 'Matière,Note,Description,Date,Type\n';
+  [...db.notes].sort((a,b)=>new Date(b.date)-new Date(a.date)).forEach(n => {
+    csv += `"${n.mat}","${n.val}","${n.desc}","${n.date}","${n.type}"\n`;
+  });
+  csv += '\nMoyennes\n';
+  av.forEach(a => csv += `"${a.name}","${a.avg.toFixed(2)}","Coef.${a.coef}"\n`);
+  const b = new Blob([csv], {type:'text/csv;charset=utf-8'});
+  const a2 = document.createElement('a');
+  a2.href = URL.createObjectURL(b);
+  a2.download = 'releve_notes_ghoststudent.csv';
+  a2.click(); T('Relevé exporté en CSV','s');
+}
+
+// ============================================================
+// QUIZ
+// ============================================================
+const QB = {
+  maths:[
+    {q:"Résultat de 7 × 8",o:["54","56","64","48"],c:1},
+    {q:"Valeur approchée de π",o:["2,14","3,14","4,14","3,41"],c:1},
+    {q:"Carré de 12",o:["124","144","132","148"],c:1},
+    {q:"15% de 200",o:["25","30","15","20"],c:1},
+    {q:"Si x + 5 = 12, que vaut x ?",o:["5","8","7","6"],c:2},
+    {q:"Racine carrée de 81",o:["7","8","9","10"],c:2},
+    {q:"Quelle est l'aire d'un rectangle de 6 × 4 ?",o:["10","20","24","28"],c:2},
+    {q:"Combien fait 2³ ?",o:["6","8","4","9"],c:1},
+    {q:"Quel est le périmètre d'un carré de côté 5 ?",o:["10","15","20","25"],c:2},
+    {q:"Quel est le double de 37 ?",o:["64","74","84","54"],c:1}
+  ],
+  francais:[
+    {q:"'Il mangeait' est conjugué à quel temps ?",o:["Présent","Passé composé","Imparfait","Futur simple"],c:2},
+    {q:"Quel est le féminin de 'chanteur' ?",o:["chanteuse","chanteure","chantrice","chanteresse"],c:0},
+    {q:"Qui a écrit Les Misérables ?",o:["Molière","Victor Hugo","Balzac","Zola"],c:1},
+    {q:"Une métaphore est",o:["Une comparaison avec 'comme'","Une comparaison sans outil comparatif","Un jeu de mots","Une répétition"],c:1},
+    {q:"Quel est le pluriel de 'bal' ?",o:["bals","baux","bales","balles"],c:0},
+    {q:"Quel est le contraire d'aimer ?",o:["adorer","détester","apprécier","vouloir"],c:1},
+    {q:"Le roman 'Le Petit Prince' est de",o:["Molière","Camus","Saint-Exupéry","Prévert"],c:2}
+  ],
+  histoire:[
+    {q:"Année de la prise de la Bastille",o:["1779","1789","1799","1769"],c:1},
+    {q:"Napoléon Bonaparte était",o:["Un roi de France","Un général devenu Empereur","Un philosophe des Lumières","Un cardinal"],c:1},
+    {q:"La chute du mur de Berlin a eu lieu en",o:["1985","1987","1989","1991"],c:2},
+    {q:"Dates de la Première Guerre mondiale",o:["1910-1916","1914-1918","1916-1920","1912-1917"],c:1},
+    {q:"Qui a découvert l'Amérique en 1492 ?",o:["Magellan","Vasco de Gama","Christophe Colomb","Marco Polo"],c:2},
+    {q:"La Révolution française commence en",o:["1789","1793","1799","1815"],c:0}
+  ],
+  physique:[
+    {q:"Quelle est la vitesse de la lumière ?",o:["300 000 km/s","150 000 km/s","1 000 km/s","3 000 000 km/s"],c:0},
+    {q:"La formule de la force est",o:["F = m × v","F = m × a","F = m + a","F = v / t"],c:1},
+    {q:"H₂O est composé de",o:["H seul","O seul","2 hydrogènes + 1 oxygène","1 hydrogène + 2 oxygènes"],c:2},
+    {q:"L'unité de mesure de la résistance électrique est",o:["Volt","Ampère","Ohm","Watt"],c:2},
+    {q:"La pesanteur terrestre est approximativement de",o:["7 N/kg","9,8 N/kg","12 N/kg","5 N/kg"],c:1},
+    {q:"La loi d'Ohm est",o:["U = R + I","U = R × I","U = R / I","U = I / R"],c:1}
+  ],
+  anglais:[
+    {q:"Comment dit-on 'bonjour' en anglais ?",o:["Goodbye","Hello","Thank you","Please"],c:1},
+    {q:"Le passé de 'go' est",o:["goed","gone","went","goad"],c:2},
+    {q:"'Library' signifie en français",o:["librairie","bibliothèque","liberté","livraison"],c:1},
+    {q:"Le contraire de 'big' est",o:["tall","large","small","wide"],c:2},
+    {q:"Que signifie 'I have been' ?",o:["J'irai","J'avais","J'ai été","Je serai"],c:2},
+    {q:"Le participe passé de 'write' est",o:["wrote","written","writing","writen"],c:1}
+  ]
+};
+
+let QS = {on:false,qs:[],cur:0,sc:0,ans:false,mat:'',total:0};
+
+function rQuiz() {
+  const el = document.getElementById('pg-quiz');
+  el.innerHTML = `
+  <div class="pg-head"><h1>Évaluation</h1><p>Testez vos connaissances dans chaque matière</p></div>
+  <div class="g g2">
+    <div>
+      <div class="c" style="margin-bottom:14px">
+        <div class="c-head"><div class="c-title">Sélectionner une matière</div></div>
+        <div class="g g2" style="gap:8px">
+          <button class="btn btn-p" onclick="startQ('maths')">Mathématiques</button>
+          <button class="btn btn-s" onclick="startQ('francais')">Français</button>
+          <button class="btn btn-t" onclick="startQ('histoire')">Histoire-Géo</button>
+          <button class="btn btn-d" onclick="startQ('physique')">Physique-Chimie</button>
+          <button class="btn btn-o" onclick="startQ('anglais')">Anglais</button>
+          <button class="btn btn-g" onclick="startQ('random')">Aléatoire</button>
+        </div>
+      </div>
+      <div class="c">
+        <div class="c-head"><div class="c-title">Statistiques</div></div>
+        <div class="g g2" style="gap:10px">
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--green)">${db.qDone>0?Math.round(db.qOk/db.qDone*100):0}%</div>
+            <div style="font-size:.68rem;color:var(--text4)">Taux de réussite</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--turq)">${db.qDone}</div>
+            <div style="font-size:.68rem;color:var(--text4)">Questions répondues</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--gold)">${db.qOk}</div>
+            <div style="font-size:.68rem;color:var(--text4)">Bonnes réponses</div>
+          </div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--orange)">${db.user.pts}</div>
+            <div style="font-size:.68rem;color:var(--text4)">Points totaux</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="c" id="q-zone">
+      <div class="emp"><div class="emp-i">◈</div><h3>Prêt pour l'évaluation ?</h3><p>Sélectionnez une matière pour démarrer</p></div>
+    </div>
+  </div>`;
+}
+
+function startQ(mat) {
+  let pool = mat==='random' ? Object.values(QB).flat() : (QB[mat]||[]);
+  pool = [...pool].sort(()=>Math.random()-.5).slice(0,5);
+  if (!pool.length) return T('Aucune question disponible','e');
+  QS = {on:true,qs:pool,cur:0,sc:0,ans:false,mat,total:pool.length};
+  showQ();
+}
+
+function showQ() {
+  if (QS.cur >= QS.qs.length) return endQ();
+  const q = QS.qs[QS.cur];
+  QS.ans = false;
+  const L = ['A','B','C','D'];
+  document.getElementById('q-zone').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <span class="bd bd-gold">Question ${QS.cur+1} / ${QS.total}</span>
+      <span class="bd bd-green">Score : ${QS.sc}</span>
+    </div>
+    <div class="prog" style="margin-bottom:16px">
+      <div class="prog-f" style="width:${(QS.cur/QS.total)*100}%;background:linear-gradient(135deg,var(--gold),var(--orange))"></div>
+    </div>
+    <div style="font-size:.96rem;font-weight:700;margin-bottom:16px;line-height:1.6;color:var(--text)">${q.q}</div>
+    <div id="q-opts">
+      ${q.o.map((o,i) => `<div class="qo" onclick="ansQ(${i},${q.c})" id="qo-${i}"><span class="qo-l">${L[i]}</span><span>${o}</span></div>`).join('')}
+    </div>
+    <div id="q-fb" style="display:none;padding:11px;border-radius:9px;margin-top:11px;font-weight:600;font-size:.82rem"></div>
+    <button id="q-nx" class="btn btn-p btn-w" style="display:none;margin-top:11px" onclick="QS.cur++;showQ()">Question suivante →</button>`;
+}
+
+function ansQ(i, c) {
+  if (QS.ans) return;
+  QS.ans = true;
+  db.qDone++;
+  document.querySelectorAll('.qo').forEach((e,j) => {
+    e.classList.add('disabled');
+    if (j===c) e.classList.add('ok');
+    else if (j===i && i!==c) e.classList.add('no');
+  });
+  const fb = document.getElementById('q-fb');
+  fb.style.display = 'block';
+  if (i===c) {
+    QS.sc++; db.qOk++; db.user.pts += 10;
+    fb.style.cssText = 'display:block;padding:11px;border-radius:9px;margin-top:11px;font-weight:600;font-size:.82rem;background:rgba(13,155,92,.07);color:var(--green-l);border:1px solid rgba(13,155,92,.2)';
+    fb.textContent = 'Bonne réponse — +10 points';
+  } else {
+    fb.style.cssText = 'display:block;padding:11px;border-radius:9px;margin-top:11px;font-weight:600;font-size:.82rem;background:rgba(192,57,43,.07);color:var(--red-l);border:1px solid rgba(192,57,43,.2)';
+    fb.textContent = `Réponse incorrecte. La bonne réponse était : "${QS.qs[QS.cur].o[c]}"`;
+  }
+  sDB(db);
+  document.getElementById('q-nx').style.display = 'flex';
+}
+
+function endQ() {
+  QS.on = false;
+  const pct = (QS.sc/QS.total)*100;
+  let ti = 'À améliorer', ms = "Ce sujet nécessite davantage de révisions. Consultez l'assistant IA pour des explications.";
+  if (pct>=80) { ti='Excellent résultat'; ms='Vous maîtrisez très bien ce sujet. Continuez sur cette lancée.'; }
+  else if (pct>=60) { ti='Bon travail'; ms='Résultats satisfaisants. Quelques points restent à consolider.'; }
+  else if (pct>=40) { ti='Résultat encourageant'; ms='Des révisions ciblées vous permettront de progresser rapidement.'; }
+  document.getElementById('q-zone').innerHTML = `
+    <div style="text-align:center;padding:24px 12px">
+      <div style="font-size:2rem;font-weight:900;color:${pct>=60?'var(--green)':'var(--gold)'};margin-bottom:6px">${QS.sc}/${QS.total}</div>
+      <h2 style="font-size:1.1rem;margin-bottom:6px">${ti}</h2>
+      <p style="color:var(--text3);font-size:.82rem;margin-bottom:18px;line-height:1.5">${ms}</p>
+      <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-p" onclick="startQ('${QS.mat}')">Recommencer</button>
+        <button class="btn btn-g" onclick="nav('ia')">Consulter l'assistant</button>
+      </div>
+    </div>`;
+}
+
+// ============================================================
+// FLASHCARDS
+// ============================================================
+function rFlash() {
+  const el = document.getElementById('pg-flash');
+  const lvlLabel = ['À apprendre','En cours','Maîtrisé'];
+  const lvlCol = ['var(--red)','var(--gold)','var(--green)'];
+  el.innerHTML = `
+  <div class="pg-head"><h1>Fiches mémo</h1><p>Cartes de révision interactives — cliquez pour retourner</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-p" onclick="openM('m-fc')">+ Créer une fiche</button>
+    <span class="bd bd-gold" style="padding:7px 12px">${db.fcs.length} fiche${db.fcs.length!==1?'s':''}</span>
+    <span class="bd bd-green" style="padding:7px 12px">${db.fcs.filter(f=>f.lvl==2).length} maîtrisée${db.fcs.filter(f=>f.lvl==2).length!==1?'s':''}</span>
+  </div>
+  <div class="g g3">
+    ${db.fcs.map(f => `
+      <div>
+        <div class="fc" onclick="this.classList.toggle('fl')" title="Cliquez pour retourner">
+          <div class="fc-in">
+            <div class="fc-fr">
+              <div style="font-size:.62rem;color:var(--text4);margin-bottom:8px">Cliquez pour révéler la réponse</div>
+              <div style="font-weight:700;font-size:.88rem;line-height:1.5;margin-bottom:10px">${f.q}</div>
+              <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:center">
+                <span class="bd bd-gold">${f.mat}</span>
+                <span class="bd" style="background:rgba(0,0,0,.2);color:${lvlCol[f.lvl||0]}">${lvlLabel[f.lvl||0]}</span>
+              </div>
+            </div>
+            <div class="fc-bk">
+              <div style="font-size:.62rem;opacity:.7;margin-bottom:8px">Réponse</div>
+              <div style="font-weight:600;font-size:.86rem;line-height:1.5">${f.a}</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:4px;margin-top:6px">
+          <button class="btn btn-g btn-sm" style="flex:1;font-size:.64rem" onclick="updFC(${f.id},0)">À apprendre</button>
+          <button class="btn btn-g btn-sm" style="flex:1;font-size:.64rem" onclick="updFC(${f.id},1)">En cours</button>
+          <button class="btn btn-g btn-sm" style="flex:1;font-size:.64rem" onclick="updFC(${f.id},2)">Maîtrisé</button>
+          <button class="btn btn-d btn-sm" onclick="delFC(${f.id})">✕</button>
+        </div>
+      </div>`).join('')}
+    <div class="c" style="display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px dashed var(--border);min-height:190px" onclick="openM('m-fc')">
+      <div style="text-align:center;color:var(--text4)"><div style="font-size:1.5rem;margin-bottom:5px">+</div><div style="font-weight:600;font-size:.8rem">Nouvelle fiche</div></div>
+    </div>
+  </div>`;
+}
+function addFC() {
+  const q = document.getElementById('nf-q').value.trim();
+  const a = document.getElementById('nf-a').value.trim();
+  if (!q||!a) return T('Veuillez remplir la question et la réponse','e');
+  db.fcs.push({id:Date.now(),q,a,mat:document.getElementById('nf-mat').value,lvl:parseInt(document.getElementById('nf-lvl').value)});
+  db.user.pts += 5;
+  sDB(db); closeM('m-fc');
+  document.getElementById('nf-q').value='';
+  document.getElementById('nf-a').value='';
+  rFlash(); T('Fiche créée — +5 points','s');
+}
+function updFC(id,lvl) {
+  const f = db.fcs.find(x=>x.id===id);
+  if (f) { f.lvl=lvl; sDB(db); rFlash(); }
+}
+function delFC(id) {
+  if (!confirm('Supprimer cette fiche ?')) return;
+  db.fcs = db.fcs.filter(f=>f.id!==id);
+  sDB(db); rFlash(); T('Fiche supprimée','w');
+}
+
+// ============================================================
+// ASSISTANT IA
+// ============================================================
+const IK = {
+  pythagore:"Le théorème de Pythagore s'applique dans un triangle rectangle. Il établit que le carré de l'hypoténuse est égal à la somme des carrés des deux autres côtés : a² + b² = c², où c est l'hypoténuse. Exemple : si a=3 et b=4, alors c = √(9+16) = √25 = 5. Ce théorème est fondamental pour calculer des longueurs en géométrie.",
+  thales:"Le théorème de Thalès concerne les triangles coupés par des droites parallèles. Si deux sécantes partant d'un même point sont coupées par deux parallèles, alors les rapports des longueurs des segments correspondants sont égaux. Application fréquente : calculer des longueurs inaccessibles par mesure directe.",
+  fraction:"Une fraction représente une division. Le numérateur (en haut) indique combien de parties on prend, le dénominateur (en bas) indique en combien de parties le tout est divisé. Pour additionner : trouver un dénominateur commun. Pour multiplier : multiplier numérateurs entre eux et dénominateurs entre eux. Pour diviser : multiplier par l'inverse.",
+  revolution:"La Révolution française (1789-1799) est causée par les inégalités sociales, la crise économique et l'influence des philosophes des Lumières. Événements majeurs : convocation des États généraux (mai 1789), prise de la Bastille (14 juillet 1789), Déclaration des Droits de l'Homme (août 1789), exécution de Louis XVI (1793). Elle aboutit au Consulat puis à l'Empire napoléonien.",
+  dissertation:"Structure d'une dissertation réussie : 1) Introduction (accroche originale, contextualisation, problématique, annonce du plan). 2) Développement en 2 ou 3 parties thématiques avec des arguments étayés par des exemples précis. 3) Conclusion (bilan, réponse à la problématique, ouverture). Utilisez des connecteurs logiques pour articuler votre raisonnement.",
+  photosynthese:"La photosynthèse est le processus par lequel les végétaux produisent leur matière organique. Equation : 6CO₂ + 6H₂O + énergie lumineuse → C₆H₁₂O₆ + 6O₂. Elle se déroule dans les chloroplastes grâce à la chlorophylle qui capte l'énergie solaire. Elle est à la base de tous les écosystèmes terrestres.",
+  equation:"Résoudre une équation du premier degré en isolant l'inconnue. Règle fondamentale : toute opération effectuée d'un côté doit l'être de l'autre. Exemple : 3x + 7 = 22 → 3x = 22 - 7 = 15 → x = 15/3 = 5. Vérification : 3×5+7 = 22. Toujours vérifier le résultat en le substituant dans l'équation initiale.",
+  ohm:"La loi d'Ohm établit la relation entre tension (U), résistance (R) et intensité (I) : U = R × I. Unités : U en Volts (V), R en Ohms (Ω), I en Ampères (A). Elle s'applique aux conducteurs ohmiques (résistances pures). Formules dérivées : R = U/I et I = U/R.",
+  atome:"L'atome est la plus petite particule d'un élément chimique. Structure : noyau central composé de protons (charge +) et neutrons (neutres), entouré d'électrons (charge -) sur des couches électroniques. Le numéro atomique Z = nombre de protons = nombre d'électrons (atome neutre). La masse atomique A = Z + N (neutrons).",
+  ww2:"La Seconde Guerre mondiale (1939-1945) débute avec l'invasion de la Pologne par l'Allemagne nazie. Phases principales : Blitzkrieg (1939-1941), guerre mondiale (1941-1943 avec entrée des USA et de l'URSS), retournement (1943-1945). Fin : capitulation allemande (mai 1945) et japonaise (septembre 1945). Bilan : 60 millions de morts.",
+  classer:"Pour classifier des éléments en sciences, utilisez des critères observables : taille, forme, présence d'organes spécifiques. En biologie, la classification phylogénétique regroupe les êtres vivants selon leur parenté évolutive et leur ADN commun.",
+  pression:"La pression P se calcule par P = F/S, où F est la force exercée (en Newtons) et S est la surface de contact (en m²). L'unité est le Pascal (Pa). Plus la surface est petite, plus la pression est grande pour une même force.",
+  energie:"L'énergie se mesure en Joules (J). Types d'énergie : cinétique (Ec = ½mv²), potentielle gravitationnelle (Ep = mgh), électrique. Loi de conservation : l'énergie ne se crée ni ne se détruit, elle se transforme d'une forme à une autre."
+};
+
+function getIA(m) {
+  const l = m.toLowerCase();
+  for (const [k,v] of Object.entries(IK)) if (l.includes(k)) return v;
+  const gen = [
+    "Pour traiter cette question avec précision, je vous invite à me donner plus de détails sur le contexte ou le chapitre concerné. Je peux vous expliquer n'importe quelle notion de manière structurée et progressive.",
+    "Question intéressante. Afin de vous fournir une explication adaptée à votre niveau, précisez la matière et le point précis que vous souhaitez comprendre. Je suis disponible pour toutes les matières du collège et du lycée.",
+    "Je vais vous aider avec plaisir. Pour une explication optimale, pouvez-vous préciser si c'est une notion de mathématiques, de français, d'histoire, de physique ou d'anglais ? N'hésitez pas à copier l'énoncé exact."
+  ];
+  return gen[Math.floor(Math.random()*gen.length)];
+}
+
+function rIA() {
+  const el = document.getElementById('pg-ia');
+  const quickQ = [
+    'Théorème de Pythagore','Théorème de Thalès','Les fractions',
+    'La Révolution française','Plan de dissertation','La photosynthèse',
+    "Résoudre une équation","Loi d'Ohm","Structure de l'atome",
+    'La Seconde Guerre mondiale','La pression en physique','Les énergies'
+  ];
+  el.innerHTML = `
+  <div class="pg-head"><h1>Assistant pédagogique IA</h1><p>Posez vos questions, obtenez des explications structurées et adaptées</p></div>
+  <div class="g g2">
+    <div>
+      <div class="c" style="margin-bottom:14px">
+        <div class="c-head"><div class="c-title">Sujets fréquents</div></div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          ${quickQ.map(q=>`<button class="btn btn-g" style="text-align:left;justify-content:flex-start;font-size:.78rem" onclick="qQ('${q}')">${q}</button>`).join('')}
+        </div>
+      </div>
+      <div class="c">
+        <div class="c-head"><div class="c-title">Analyser un cours</div></div>
+        <textarea class="fi" id="c-text" rows="5" placeholder="Collez ici le texte de votre cours pour obtenir un résumé automatique…"></textarea>
+        <button class="btn btn-p btn-w" style="margin-top:9px" onclick="sumC()">Analyser et résumer</button>
+        <div id="sum-r" style="display:none;margin-top:11px;padding:13px;background:var(--bg2);border-radius:9px;font-size:.82rem;line-height:1.7"></div>
+      </div>
+    </div>
+    <div class="c" style="display:flex;flex-direction:column">
+      <div class="c-head"><div class="c-title">Conversation avec l'assistant</div></div>
+      <div class="chat-c" id="chat-c">
+        <div class="ch-m bot">Bonjour. Je suis votre assistant pédagogique. Posez-moi vos questions sur n'importe quelle matière — mathématiques, français, histoire, physique, anglais. Je vous fournirai des explications claires et structurées.<span class="ch-t">${getTime()}</span></div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <input class="fi" id="ch-in" placeholder="Posez votre question…" onkeydown="if(event.key==='Enter')sendC()" style="flex:1">
+        <button class="btn btn-p" onclick="sendC()">Envoyer</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function getTime() { return new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}); }
+
+function sendC() {
+  const inp = document.getElementById('ch-in');
+  const m = inp.value.trim();
+  if (!m) return;
+  const ch = document.getElementById('chat-c');
+  const t = getTime();
+  ch.innerHTML += `<div class="ch-m usr">${m}<span class="ch-t">${t}</span></div>`;
+  inp.value = '';
+  ch.scrollTop = ch.scrollHeight;
+  ch.innerHTML += `<div class="ch-m bot" id="ch-typing" style="opacity:.5">En cours de rédaction…</div>`;
+  ch.scrollTop = ch.scrollHeight;
+  const delay = 700 + Math.random()*900;
+  setTimeout(() => {
+    const ty = document.getElementById('ch-typing');
+    if (ty) ty.remove();
+    const resp = getIA(m);
+    ch.innerHTML += `<div class="ch-m bot">${resp}<span class="ch-t">${getTime()}</span></div>`;
+    ch.scrollTop = ch.scrollHeight;
+  }, delay);
+}
+
+function qQ(q) {
+  const inp = document.getElementById('ch-in');
+  if (inp) { inp.value = q; sendC(); }
+  else { nav('ia'); setTimeout(()=>{ const i2=document.getElementById('ch-in'); if(i2){i2.value=q;sendC();} }, 300); }
+}
+
+function sumC() {
+  const t = document.getElementById('c-text').value.trim();
+  if (!t) return T('Veuillez coller un texte de cours','e');
+  const r = document.getElementById('sum-r');
+  r.style.display='block'; r.innerHTML='<span style="opacity:.4">Analyse en cours…</span>';
+  setTimeout(() => {
+    const words = t.split(/\s+/).length;
+    const sentences = t.split(/[.!?]+/).filter(s=>s.trim().length>20);
+    const kp = sentences.slice(0,Math.min(4,sentences.length));
+    r.innerHTML = `<strong style="color:var(--gold)">Résumé automatique</strong><br><br>
+    <strong>Analyse :</strong> ${words} mots traités · ${sentences.length} phrases identifiées<br><br>
+    <strong>Points essentiels à retenir :</strong>
+    ${kp.map((s,i)=>`<br><strong style="color:var(--gold-l)">${i+1}.</strong> ${s.trim()}`).join('')}
+    <br><br><em style="color:var(--text4);font-size:.75rem">Conseil : créez une fiche mémo avec ces points pour faciliter la mémorisation.</em>`;
+    T('Cours analysé','s');
+  }, 1400);
+}
+
+// ============================================================
+// FOCUS / TIMER
+// ============================================================
+let TM = {s:25*60, tot:25*60, on:false, iv:null, mode:'Travail'};
+
+function rFocus() {
+  const el = document.getElementById('pg-focus');
+  el.innerHTML = `
+  <div class="pg-head"><h1>Mode concentration</h1><p>Sessions de travail structurées selon la méthode Pomodoro</p></div>
+  <div class="g g2">
+    <div class="c">
+      <div class="c-head"><div class="c-title">Minuteur Pomodoro</div></div>
+      <div class="tm-w">
+        <div class="tm-ring">
+          <svg><defs><linearGradient id="tGrad" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" style="stop-color:var(--gold)"/><stop offset="100%" style="stop-color:var(--orange)"/></linearGradient></defs>
+          <circle class="tm-bg-c"/><circle class="tm-fl" id="tm-fl"/></svg>
+          <div class="tm-ct"><div class="tm-time" id="tm-disp">25:00</div><div class="tm-lbl" id="tm-lbl">Travail</div></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:18px">
+          <button class="btn btn-p" onclick="togTM()" id="tm-btn">Démarrer</button>
+          <button class="btn btn-g" onclick="rstTM()">Réinitialiser</button>
+        </div>
+        <div class="tabs" style="margin-top:14px">
+          <button class="tab act" onclick="setTM(25,'Travail',this)">25 min</button>
+          <button class="tab" onclick="setTM(45,'Travail long',this)">45 min</button>
+          <button class="tab" onclick="setTM(5,'Pause courte',this)">Pause 5</button>
+          <button class="tab" onclick="setTM(15,'Pause longue',this)">Pause 15</button>
+        </div>
+      </div>
+      <div class="fg">
+        <label class="fl">Tâche en cours de traitement</label>
+        <input class="fi" id="f-task" placeholder="Ex : Réviser le chapitre 3 — Mathématiques">
+      </div>
+    </div>
+    <div>
+      <div class="c" style="margin-bottom:14px">
+        <div class="c-head"><div class="c-title">Statistiques de concentration</div></div>
+        <div class="g g2" style="gap:10px">
+          <div style="text-align:center;padding:13px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--gold)">${db.fSess}</div>
+            <div style="font-size:.68rem;color:var(--text4)">Sessions totales</div>
+          </div>
+          <div style="text-align:center;padding:13px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--green)">${Math.floor(db.fTime/60)}h${String(db.fTime%60).padStart(2,'0')}</div>
+            <div style="font-size:.68rem;color:var(--text4)">Temps total</div>
+          </div>
+          <div style="text-align:center;padding:13px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--turq)">${db.user.goal}h</div>
+            <div style="font-size:.68rem;color:var(--text4)">Objectif quotidien</div>
+          </div>
+          <div style="text-align:center;padding:13px;background:var(--bg2);border-radius:8px">
+            <div style="font-size:1.3rem;font-weight:800;color:var(--orange)">${db.user.pts}</div>
+            <div style="font-size:.68rem;color:var(--text4)">Points gagnés</div>
+          </div>
+        </div>
+      </div>
+      <div class="c">
+        <div class="c-head"><div class="c-title">Exercice de respiration</div></div>
+        <p style="color:var(--text3);font-size:.78rem;margin-bottom:14px">Prenez 30 secondes pour vous concentrer avant votre session de travail.</p>
+        <div style="text-align:center;padding:16px">
+          <div id="br-c" style="width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--turq),var(--green));margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:.9rem;font-weight:700;color:#fff;transition:transform 4s ease-in-out">Prêt</div>
+          <div id="br-t" style="font-weight:700;font-size:.86rem;margin-bottom:12px;color:var(--text2)">Inspirez — Retenez — Expirez</div>
+          <button class="btn btn-t btn-sm" onclick="togBr()" id="br-btn">Commencer</button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+  updTD();
+}
+
+function togTM() {
+  if (TM.on) {
+    clearInterval(TM.iv); TM.on=false;
+    document.getElementById('tm-btn').textContent='Reprendre';
+    T('Minuteur en pause','w');
+  } else {
+    TM.on=true;
+    document.getElementById('tm-btn').textContent='Pause';
+    TM.iv=setInterval(()=>{
+      TM.s--;
+      updTD();
+      if (TM.s<=0) {
+        clearInterval(TM.iv); TM.on=false;
+        db.fSess++; db.fTime+=Math.round(TM.tot/60); db.user.pts+=30;
+        sDB(db);
+        document.getElementById('tm-btn').textContent='Démarrer';
+        T('Session terminée — +30 points','s');
+        setTM(5,'Pause courte',null);
+      }
+    }, 1000);
+  }
+}
+function rstTM() {
+  clearInterval(TM.iv); TM.on=false; TM.s=TM.tot;
+  const b=document.getElementById('tm-btn'); if(b) b.textContent='Démarrer';
+  updTD(); T('Minuteur réinitialisé','w');
+}
+function setTM(min,lbl,btn) {
+  if (TM.on) { T('Arrêtez le minuteur avant de changer la durée','w'); return; }
+  TM.s=min*60; TM.tot=min*60; TM.mode=lbl;
+  const l=document.getElementById('tm-lbl'); if(l) l.textContent=lbl;
+  if (btn) { document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act')); btn.classList.add('act'); }
+  updTD();
+}
+function updTD() {
+  const m=Math.floor(TM.s/60).toString().padStart(2,'0');
+  const s=(TM.s%60).toString().padStart(2,'0');
+  const d=document.getElementById('tm-disp'); if(d) d.textContent=`${m}:${s}`;
+  const r=document.getElementById('tm-fl');
+  if (r) { const p=(TM.tot-TM.s)/TM.tot; r.style.strokeDashoffset=502.65*(1-p); }
+}
+
+let brOn=false,brTm=null;
+function togBr() {
+  const btn=document.getElementById('br-btn');
+  if (brOn) {
+    clearTimeout(brTm); brOn=false;
+    if(btn)btn.textContent='Commencer';
+    const bc=document.getElementById('br-c'); const bt=document.getElementById('br-t');
+    if(bc){bc.style.transform='scale(1)';bc.textContent='Prêt';}
+    if(bt)bt.textContent='Inspirez — Retenez — Expirez';
+    return;
+  }
+  brOn=true;
+  if(btn)btn.textContent='Arrêter';
+  const steps=[{t:'Inspirez…',sc:1.35,dur:4000},{t:'Retenez…',sc:1.35,dur:2000},{t:'Expirez…',sc:1,dur:4000}];
+  let i=0;
+  function nx(){
+    if(!brOn)return;
+    const st=steps[i%3];
+    const bc=document.getElementById('br-c');
+    const bt=document.getElementById('br-t');
+    if(bc){bc.style.transform=`scale(${st.sc})`;bc.textContent=st.t.replace('…','');}
+    if(bt)bt.textContent=st.t;
+    brTm=setTimeout(()=>{i++;nx();},st.dur);
+  }
+  nx();
+}
+
+// ============================================================
+// BLOC-NOTES
+// ============================================================
+function rNB() {
+  const el = document.getElementById('pg-nb');
+  el.innerHTML = `
+  <div class="pg-head"><h1>Bloc-notes</h1><p>Prises de notes rapides pendant vos sessions de révision</p></div>
+  <div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap">
+    <button class="btn btn-p" onclick="openM('m-nb')">+ Nouvelle note</button>
+    <span class="bd bd-gray" style="padding:7px 12px">${db.nbs.length} note${db.nbs.length!==1?'s':''}</span>
+  </div>
+  <div class="g g3">
+    ${db.nbs.map(n=>`
+      <div class="nb-c">
+        <div class="nb-ct">${n.title}</div>
+        <div class="nb-cp">${n.content}</div>
+        <div class="nb-cm">
+          <span>${fmtDate(n.date)}</span>
+          <span style="cursor:pointer;color:var(--red);margin-left:auto" onclick="delNB(${n.id})">Supprimer</span>
+        </div>
+      </div>`).join('')}
+    <div class="nb-c" style="display:flex;align-items:center;justify-content:center;cursor:pointer;border:2px dashed var(--border);min-height:140px" onclick="openM('m-nb')">
+      <div style="text-align:center;color:var(--text4)"><div style="font-size:1.5rem;margin-bottom:5px">+</div><div style="font-weight:600;font-size:.8rem">Nouvelle note</div></div>
+    </div>
+  </div>`;
+}
+function addNB() {
+  const t=document.getElementById('nnb-t').value.trim();
+  const c=document.getElementById('nnb-c').value.trim();
+  if (!t||!c) return T('Veuillez renseigner le titre et le contenu','e');
+  db.nbs.push({id:Date.now(),title:t,content:c,date:new Date().toISOString().split('T')[0]});
+  sDB(db); closeM('m-nb');
+  document.getElementById('nnb-t').value='';
+  document.getElementById('nnb-c').value='';
+  rNB(); T('Note sauvegardée','s');
+}
+function delNB(id) {
+  if(!confirm('Supprimer cette note ?'))return;
+  db.nbs=db.nbs.filter(n=>n.id!==id);
+  sDB(db); rNB(); T('Note supprimée','w');
+}
+
+// ============================================================
+// OBJECTIFS
+// ============================================================
+function rObj() {
+  const el = document.getElementById('pg-obj');
+  const catL = {note:'Note / Moyenne',travail:'Temps de travail',examen:'Examen',autre:'Autre'};
+  el.innerHTML = `
+  <div class="pg-head"><h1>Objectifs</h1><p>Définissez vos objectifs et suivez leur avancement</p></div>
+  <div style="margin-bottom:18px;display:flex;gap:8px">
+    <button class="btn btn-p" onclick="openM('m-obj')">+ Nouvel objectif</button>
+    <span class="bd bd-green" style="padding:7px 12px">${db.objs.filter(o=>o.prog>=100).length} atteint${db.objs.filter(o=>o.prog>=100).length!==1?'s':''}</span>
+  </div>
+  <div id="obj-l">
+    ${db.objs.length ? db.objs.map(o=>{
+      const col=o.prog>=100?'var(--green)':o.prog>=50?'var(--gold)':'var(--red)';
+      return`<div class="obj-card">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+          <div style="flex:1;min-width:0">
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:3px">${o.name}</div>
+            <div style="font-size:.7rem;color:var(--text4)">
+              ${catL[o.cat]||o.cat} · Échéance : ${o.date?fmtDate(o.date):'Non définie'}
+            </div>
+          </div>
+          <div style="text-align:right;flex-shrink:0">
+            <span style="font-weight:800;font-size:1.1rem;color:${col}">${o.prog}%</span>
+            ${o.prog>=100?'<div style="font-size:.65rem;color:var(--green);font-weight:700">Atteint</div>':''}
+          </div>
+        </div>
+        <div class="prog" style="margin:10px 0 8px">
+          <div class="prog-f" style="width:${o.prog}%;background:${col}"></div>
+        </div>
+        <div style="display:flex;gap:5px;flex-wrap:wrap">
+          <button class="btn btn-s btn-sm" onclick="updObj(${o.id},10)">+10%</button>
+          <button class="btn btn-g btn-sm" onclick="updObj(${o.id},25)">+25%</button>
+          <button class="btn btn-g btn-sm" onclick="updObj(${o.id},-10)">-10%</button>
+          <button class="btn btn-p btn-sm" onclick="setObj(${o.id},100)">Marquer atteint</button>
+          <button class="btn btn-d btn-sm" onclick="delObj(${o.id})">Supprimer</button>
+        </div>
+      </div>`;
+    }).join('') : `<div class="emp"><div class="emp-i">◉</div><h3>Aucun objectif</h3><p>Créez des objectifs pour rester motivé et structuré</p><button class="btn btn-p btn-sm" onclick="openM('m-obj')">Créer un objectif</button></div>`}
+  </div>`;
+}
+function addObj() {
+  const n=document.getElementById('no-name').value.trim();
+  if (!n) return T("Décrivez l'objectif",'e');
+  db.objs.push({id:Date.now(),name:n,date:document.getElementById('no-date').value||'',prog:0,cat:document.getElementById('no-cat').value});
+  sDB(db); closeM('m-obj');
+  document.getElementById('no-name').value='';
+  rObj(); T("Objectif créé",'s');
+}
+function updObj(id,inc) {
+  const o=db.objs.find(x=>x.id===id);
+  if (!o) return;
+  o.prog=Math.max(0,Math.min(100,o.prog+inc));
+  if (o.prog>=100) { db.user.pts+=100; T('Objectif atteint — +100 points','s'); }
+  sDB(db); rObj();
+}
+function setObj(id,val) {
+  const o=db.objs.find(x=>x.id===id);
+  if (!o) return;
+  o.prog=val;
+  if (val>=100) { db.user.pts+=100; T('Objectif marqué comme atteint — +100 points','s'); }
+  sDB(db); rObj();
+}
+function delObj(id) {
+  if (!confirm('Supprimer cet objectif ?')) return;
+  db.objs=db.objs.filter(o=>o.id!==id);
+  sDB(db); rObj(); T('Objectif supprimé','w');
+}
+
+// ============================================================
+// SIMULATEUR
+// ============================================================
+function rSim() {
+  const el = document.getElementById('pg-sim');
+  const av = avgs();
+  const gAvg = av.length ? av.reduce((s,a)=>s+a.avg*a.coef,0)/av.reduce((s,a)=>s+a.coef,0) : 0;
+  const mention = gAvg>=16?'Très Bien':gAvg>=14?'Bien':gAvg>=12?'Assez Bien':gAvg>=10?'Passable':'Insuffisant';
+  const mentionCol = gAvg>=16?'var(--green)':gAvg>=14?'var(--green)':gAvg>=12?'var(--gold)':gAvg>=10?'var(--gold)':'var(--red)';
+
+  el.innerHTML = `
+  <div class="pg-head"><h1>Simulateur de moyenne</h1><p>Estimation de votre moyenne générale pondérée et analyse prévisionnelle</p></div>
+  <div class="g g2" style="margin-bottom:18px">
+    <div class="c" style="text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px">
+      <div style="font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:2px;color:var(--text4);margin-bottom:8px">Moyenne générale pondérée</div>
+      <div style="font-size:3rem;font-weight:900;color:${gAvg>0?'var(--gold)':'var(--text4)'};letter-spacing:-2px;margin-bottom:6px">${gAvg>0?gAvg.toFixed(2):'—'}</div>
+      <div style="font-size:.8rem;color:var(--text4);margin-bottom:12px">/20</div>
+      ${gAvg>0?`<div style="font-weight:700;color:${mentionCol};font-size:.88rem">${mention}</div>`:''}
+      ${gAvg>0?`<div style="margin-top:14px;width:100%"><div class="prog"><div class="prog-f" style="width:${(gAvg/20)*100}%;background:${mentionCol}"></div></div></div>`:''}
+    </div>
+    <div class="c">
+      <div class="c-head"><div class="c-title">Détail par matière</div></div>
+      ${av.length ? `
+        <div style="margin-bottom:12px">
+          ${av.map(a=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border)">
+            <span style="font-size:.82rem;font-weight:500">${a.name}</span>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span style="color:var(--text4);font-size:.68rem">×${a.coef}</span>
+              <span style="font-weight:700;color:${noteColor(a.avg)}">${a.avg.toFixed(2)}</span>
+              <span style="font-size:.68rem;color:var(--text4)">${(a.avg*a.coef).toFixed(2)} pts</span>
+            </div>
+          </div>`).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;font-weight:800;padding-top:6px">
+          <span>Total coefficients</span>
+          <span>${av.reduce((s,a)=>s+a.coef,0)}</span>
+        </div>` :
+        `<div class="emp"><p>Aucune note disponible pour le calcul</p><button class="btn btn-p btn-sm" onclick="openM('m-note')">Ajouter des notes</button></div>`}
+    </div>
+  </div>
+  <div class="c">
+    <div class="c-head"><div class="c-title">Analyse prévisionnelle</div></div>
+    ${av.length ? `<div class="g g2">${av.map(a=>{
+      const trend=a.avg>=16?'Excellent. Maintenir le rythme de travail actuel.':a.avg>=14?'Très bon niveau. Quelques révisions de consolidation suffisent.':a.avg>=12?'Niveau satisfaisant. Un travail régulier permettra de progresser encore.':a.avg>=10?'Marge de progression significative. Des révisions ciblées sont recommandées.':'Situation préoccupante. Une révision intensive et un soutien sont nécessaires.';
+      const target=Math.min(20,(a.avg+2)).toFixed(1);
+      return`<div class="al ${a.avg>=14?'al-s':a.avg>=10?'al-w':'al-d'}">
+        <div class="al-t" style="color:${noteColor(a.avg)}">${a.name} — ${a.avg.toFixed(2)}/20</div>
+        <div class="al-b">${trend}</div>
+        ${a.avg<18?`<div style="font-size:.7rem;color:var(--text4);margin-top:4px">Objectif atteignable : ~${target}/20</div>`:''}
+      </div>`;}).join('')}</div>` :
+    `<div class="emp"><p>Ajoutez des notes pour obtenir l'analyse prévisionnelle</p></div>`}
+  </div>`;
+}
+
+// ============================================================
+// PROFIL
+// ============================================================
+function rProfil() {
+  const el = document.getElementById('pg-profil');
+  const lvl = lvlCalc();
+  const xp = xpPct();
+  const av = avgs();
+  const gAvg = av.length ? (av.reduce((s,a)=>s+a.avg*a.coef,0)/av.reduce((s,a)=>s+a.coef,0)).toFixed(2) : '—';
+  const done = db.tasks.filter(t=>t.done).length;
+  const fcMast = db.fcs.filter(f=>f.lvl==2).length;
+
+  const badges = [
+    {n:'Débutant',d:'Niveau 1 atteint',ok:lvl>=1,col:'var(--green)'},
+    {n:'Assidu',d:'Série de 7 jours',ok:db.user.streak>=7,col:'var(--gold)'},
+    {n:'Évaluateur',d:'50 questions répondues',ok:db.qDone>=50,col:'var(--turq)'},
+    {n:'Concentré',d:'10 sessions Pomodoro',ok:db.fSess>=10,col:'var(--orange)'},
+    {n:'Mémorisateur',d:'10 fiches maîtrisées',ok:fcMast>=10,col:'var(--green)'},
+    {n:'Organisé',d:'20 tâches complétées',ok:done>=20,col:'var(--gold)'},
+    {n:'Excellence',d:'Moyenne ≥ 14/20',ok:gAvg!=='—'&&parseFloat(gAvg)>=14,col:'var(--gold)'},
+    {n:'Marathonien',d:'100 questions répondues',ok:db.qDone>=100,col:'var(--red)'}
+  ];
+
+  el.innerHTML = `
+  <div class="pg-head"><h1>Mon profil</h1><p>Vos statistiques et vos accomplissements</p></div>
+  <div class="g g2">
+    <div>
+      <div class="c" style="margin-bottom:14px;text-align:center">
+        <div style="width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,var(--gold),var(--orange));display:flex;align-items:center;justify-content:center;font-size:1.5rem;font-weight:900;color:#fff;margin:0 auto 12px">${db.user.name.charAt(0).toUpperCase()}</div>
+        <div style="font-size:1.1rem;font-weight:800;margin-bottom:2px">${db.user.name} ${db.user.last}</div>
+        <div style="color:var(--text4);font-size:.78rem;margin-bottom:10px">${db.user.level}${db.user.school?' · '+db.user.school:''}</div>
+        <div style="display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:12px">
+          <span class="bd bd-gold">Niveau ${lvl}</span>
+          <span class="bd bd-green">${db.user.pts} pts</span>
+          <span class="bd bd-turq">Série : ${db.user.streak}j</span>
+        </div>
+        <div style="text-align:left;margin-bottom:14px">
+          <div style="display:flex;justify-content:space-between;font-size:.72rem;margin-bottom:4px">
+            <span style="color:var(--text4)">Progression niveau ${lvl} → ${lvl+1}</span>
+            <span style="color:var(--gold);font-weight:700">${xp}%</span>
+          </div>
+          <div class="prog"><div class="prog-f" style="width:${xp}%;background:linear-gradient(135deg,var(--gold),var(--orange))"></div></div>
+          <div style="font-size:.68rem;color:var(--text4);margin-top:3px">${200-(db.user.pts%200)} points pour le niveau ${lvl+1}</div>
+        </div>
+        <button class="btn btn-g btn-w btn-sm" onclick="openM('m-set')">Modifier le profil</button>
+      </div>
+      <div class="c">
+        <div class="c-head"><div class="c-title">Statistiques globales</div></div>
+        <div class="g g2" style="gap:10px">
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold)">${Math.floor(db.fTime/60)}h</div><div style="font-size:.68rem;color:var(--text4)">Concentration</div></div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:1.2rem;font-weight:800;color:var(--green)">${done}</div><div style="font-size:.68rem;color:var(--text4)">Tâches faites</div></div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:1.2rem;font-weight:800;color:var(--turq)">${db.qDone}</div><div style="font-size:.68rem;color:var(--text4)">Évaluations</div></div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:1.2rem;font-weight:800;color:var(--orange)">${fcMast}</div><div style="font-size:.68rem;color:var(--text4)">Fiches maîtrisées</div></div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:1.2rem;font-weight:800;color:var(--gold)">${db.mats.length}</div><div style="font-size:.68rem;color:var(--text4)">Matières</div></div>
+          <div style="text-align:center;padding:12px;background:var(--bg2);border-radius:8px"><div style="font-size:1.2rem;font-weight:800;color:var(--green)">${gAvg}</div><div style="font-size:.68rem;color:var(--text4)">Moyenne /20</div></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="c" style="margin-bottom:14px">
+        <div class="c-head"><div class="c-title">Badges</div><span class="bd bd-gold">${badges.filter(b=>b.ok).length}/${badges.length}</span></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          ${badges.map(b=>`
+            <div style="padding:10px;background:var(--bg2);border-radius:8px;border:1px solid ${b.ok?b.col+'33':'transparent'};opacity:${b.ok?1:.35}">
+              <div style="font-weight:700;font-size:.8rem;color:${b.ok?b.col:'var(--text3)'};margin-bottom:2px">${b.ok?'●':''} ${b.n}</div>
+              <div style="font-size:.68rem;color:var(--text4)">${b.d}</div>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div class="c">
+        <div class="c-head"><div class="c-title">Contact & Assistance</div></div>
+        <p style="color:var(--text3);font-size:.8rem;margin-bottom:12px">Pour toute question, suggestion ou signalement de bug, contactez-nous :</p>
+        <a href="mailto:assianael51@gmail.com" style="display:flex;align-items:center;gap:8px;padding:11px;background:var(--bg2);border-radius:8px;text-decoration:none;color:var(--text);transition:var(--tr);font-size:.82rem;font-weight:600;margin-bottom:8px" onmouseover="this.style.background='var(--bg3)'" onmouseout="this.style.background='var(--bg2)'">
+          <span style="color:var(--gold)">✉</span> assianael51@gmail.com
+        </a>
+        <button class="btn btn-p btn-w btn-sm" onclick="openM('m-contact')">Envoyer un message</button>
+        <hr class="sep">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="btn btn-g btn-sm" onclick="exportJSON()">Exporter mes données</button>
+          <button class="btn btn-g btn-sm" onclick="document.getElementById('imp-f').click()">Importer</button>
+        </div>
+        <input type="file" id="imp-f2" accept=".json" style="display:none" onchange="importJSON(event)">
+      </div>
+    </div>
+  </div>`;
+}
+
+// ============================================================
+// SETTINGS
+// ============================================================
+function saveSets() {
+  const n = document.getElementById('s-name').value.trim();
+  const l = document.getElementById('s-last').value.trim();
+  if (n) db.user.name = n;
+  if (l) db.user.last = l;
+  db.user.level = document.getElementById('s-lvl').value;
+  db.user.goal = parseInt(document.getElementById('s-goal').value)||4;
+  const sc = document.getElementById('s-school');
+  if (sc) db.user.school = sc.value.trim();
+  sDB(db); closeM('m-set');
+  rDash(); T('Paramètres mis à jour','s');
+}
+
+function confirmReset() {
+  if (confirm('Cette action supprimera toutes vos données de façon irréversible. Voulez-vous continuer ?')) {
+    localStorage.removeItem(K); location.reload();
+  }
+}
+
+// ============================================================
+// NOTIFICATIONS
+// ============================================================
+function openNotif() {
+  rNotif(); openM('m-notif');
+}
+function rNotif() {
+  const el = document.getElementById('notif-list');
+  if (!el) return;
+  const pending = db.tasks.filter(t=>!t.done).length;
+  const av = avgs();
+  const weak = av.filter(a=>a.avg<10);
+  const warn = av.filter(a=>a.avg>=10&&a.avg<12);
+  let h = '';
+  if (pending) h+=`<div class="al al-w"><div class="al-t" style="color:var(--gold)">${pending} tâche${pending>1?'s':''} en attente</div><div class="al-b">Certaines tâches n'ont pas encore été traitées.</div></div>`;
+  weak.forEach(a=>h+=`<div class="al al-d"><div class="al-t" style="color:var(--red)">${a.name} — ${a.avg.toFixed(1)}/20</div><div class="al-b">Moyenne insuffisante. Des révisions intensives sont nécessaires.</div></div>`);
+  warn.forEach(a=>h+=`<div class="al al-w"><div class="al-t" style="color:var(--gold)">${a.name} — ${a.avg.toFixed(1)}/20</div><div class="al-b">Des efforts supplémentaires permettront de consolider ce résultat.</div></div>`);
+  h+=`<div class="al al-s"><div class="al-t" style="color:var(--green)">Série active : ${db.user.streak} jour${db.user.streak>1?'s':''}</div><div class="al-b">Continuez vos révisions quotidiennes pour maintenir votre série.</div></div>`;
+  if (!weak.length && !warn.length && !pending) h+=`<div class="al al-s"><div class="al-t" style="color:var(--green)">Tout est en ordre</div><div class="al-b">Aucune alerte critique. Continuez sur cette lancée.</div></div>`;
+  el.innerHTML = h;
+}
+
+// ============================================================
+// CONTACT
+// ============================================================
+function sendContact() {
+  const msg = document.getElementById('ct-msg').value.trim();
+  const email = document.getElementById('ct-email').value.trim();
+  const name = document.getElementById('ct-name').value.trim();
+  if (!msg) return T('Veuillez saisir votre message','e');
+  const subj = document.getElementById('ct-subj').value;
+  const mailtoLink = `mailto:assianael51@gmail.com?subject=${encodeURIComponent('[GhostStudent] '+subj)}&body=${encodeURIComponent(`De : ${name} (${email})\n\n${msg}\n\n---\nEnvoyé depuis GhostStudent`)}`;
+  window.location.href = mailtoLink;
+  closeM('m-contact');
+  T('Votre messagerie s\'est ouverte','s');
+}
+
+// ============================================================
+// EXPORT / IMPORT
+// ============================================================
+function exportJSON() {
+  const b = new Blob([JSON.stringify(db, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(b);
+  a.download = `ghoststudent_${new Date().toISOString().split('T')[0]}.json`;
+  a.click(); T('Données exportées','s');
+}
+function importJSON(e) {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = function(ev) {
+    try {
+      const d = JSON.parse(ev.target.result);
+      if (!d.user || !d.mats) return T('Fichier de données invalide','e');
+      db = d; sDB(db); rDash(); closeM('m-set'); T('Données importées avec succès','s');
+    } catch(e) { T('Erreur de lecture du fichier','e'); }
+  };
+  r.readAsText(f);
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function doSearch(q) {
+  if (!q || q.length < 2) return;
+  const l = q.toLowerCase();
+  const mt = db.mats.find(m=>m.name.toLowerCase().includes(l));
+  const tk = db.tasks.find(t=>t.name.toLowerCase().includes(l));
+  const nt = db.notes.find(n=>n.desc.toLowerCase().includes(l)||n.mat.toLowerCase().includes(l));
+  if (mt) { nav('mat'); T(`Matière trouvée : ${mt.name}`,'i'); }
+  else if (tk) { nav('dash'); T(`Tâche trouvée : ${tk.name}`,'i'); }
+  else if (nt) { nav('notes'); T(`Note trouvée : ${nt.desc}`,'i'); }
+  else T('Aucun résultat pour : '+q,'w');
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  db = gDB();
+  populateSel();
+  // Streak update
+  const lastV = localStorage.getItem('gs_lv');
+  const today = new Date().toISOString().split('T')[0];
+  if (lastV && lastV !== today) {
+    const diff = Math.floor((new Date(today)-new Date(lastV))/(1000*60*60*24));
+    if (diff === 1) db.user.streak++;
+    else if (diff > 1) db.user.streak = 1;
+    sDB(db);
+  }
+  localStorage.setItem('gs_lv', today);
+  rDash();
+  setTimeout(()=>T(`Bienvenue, ${db.user.name}. GhostStudent est prêt.`,'i'), 600);
+}
+
+document.addEventListener('DOMContentLoaded', init);
 </script>
 </body>
 </html>
