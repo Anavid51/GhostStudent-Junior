@@ -1,0 +1,1239 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GhostStudent – Logo Creator</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Orbitron:wght@400;700;900&family=Exo+2:wght@300;400;600;700;800;900&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --gold: #FFD700;
+            --gold2: #FFA500;
+            --gold3: #FF8C00;
+            --green: #00C853;
+            --green2: #00E676;
+            --green3: #1B5E20;
+            --yellow: #FFEB3B;
+            --yellow2: #FFF176;
+            --red: #D32F2F;
+            --red2: #FF5252;
+            --black: #0A0A0A;
+            --black2: #1A1A1A;
+            --orange: #FF6D00;
+            --orange2: #FF9100;
+            --turquoise: #00BCD4;
+            --turquoise2: #00E5FF;
+            --turquoise3: #006064;
+        }
+
+        body {
+            background: #0A0A0A;
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gold), var(--orange), var(--red), var(--turquoise));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            color: #666;
+            margin-top: 8px;
+            font-size: 0.9rem;
+        }
+
+        /* ===== PALETTE DISPLAY ===== */
+        .palette-strip {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 0 40px rgba(255,215,0,0.2);
+        }
+
+        .palette-color {
+            height: 12px;
+            flex: 1;
+        }
+
+        /* ===== MAIN GRID ===== */
+        .logos-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            padding: 30px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .logo-card {
+            background: #111;
+            border-radius: 24px;
+            padding: 40px 30px;
+            border: 1px solid #222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .logo-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.4s;
+            border-radius: 24px;
+        }
+
+        .logo-card:hover {
+            transform: translateY(-8px);
+            border-color: #333;
+        }
+
+        .logo-card:hover::before { opacity: 1; }
+
+        .logo-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #555;
+            text-align: center;
+        }
+
+        .logo-variant-name {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #666;
+            text-align: center;
+        }
+
+        /* ===== DOWNLOAD BTN ===== */
+        .download-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: none;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 20px rgba(255,215,0,0.3);
+        }
+
+        /* ===== DIVIDER ===== */
+        .section-title {
+            text-align: center;
+            padding: 30px 40px 10px;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.85rem;
+            letter-spacing: 4px;
+            color: #444;
+            text-transform: uppercase;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #333, transparent);
+            margin: 0 40px 30px;
+        }
+
+        /* ===== FULL WIDTH LOGO ===== */
+        .full-logo-card {
+            background: #111;
+            border-radius: 24px;
+            padding: 60px 40px;
+            border: 1px solid #222;
+            margin: 0 40px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 30px;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .full-logo-card:hover {
+            border-color: #FFD700;
+            box-shadow: 0 0 60px rgba(255,215,0,0.1);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% { filter: drop-shadow(0 0 8px rgba(255,215,0,0.6)); }
+            50% { filter: drop-shadow(0 0 20px rgba(255,215,0,1)) drop-shadow(0 0 40px rgba(255,165,0,0.5)); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(30px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(30px) rotate(-360deg); }
+        }
+
+        @keyframes dash {
+            to { stroke-dashoffset: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* ===== LOGO SVG WRAPPERS ===== */
+        .svg-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .svg-wrap svg {
+            animation: fadeIn 0.6s ease;
+        }
+
+        /* hover glow effects per card */
+        .card-gold:hover { box-shadow: 0 20px 60px rgba(255,215,0,0.15); }
+        .card-green:hover { box-shadow: 0 20px 60px rgba(0,200,83,0.15); }
+        .card-turq:hover { box-shadow: 0 20px 60px rgba(0,188,212,0.15); }
+        .card-red:hover { box-shadow: 0 20px 60px rgba(211,47,47,0.15); }
+        .card-orange:hover { box-shadow: 0 20px 60px rgba(255,109,0,0.15); }
+        .card-multi:hover { box-shadow: 0 20px 60px rgba(255,215,0,0.2); }
+
+        /* ===== FLOATING ELEMENTS ===== */
+        .logo-floating {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-pulse {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+
+        /* ===== EXPORT PANEL ===== */
+        .export-panel {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .export-btn {
+            padding: 12px 24px;
+            border-radius: 12px;
+            border: 1px solid #333;
+            background: #1a1a1a;
+            color: #aaa;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .export-btn:hover {
+            border-color: var(--gold);
+            color: var(--gold);
+            background: rgba(255,215,0,0.05);
+        }
+
+        /* ===== SIZE PREVIEW ===== */
+        .size-preview {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px 40px;
+            background: #111;
+            border-radius: 20px;
+            margin: 0 40px 30px;
+            border: 1px solid #1e1e1e;
+        }
+
+        .size-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .size-label {
+            font-size: 0.65rem;
+            color: #555;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 900px) {
+            .logos-grid { grid-template-columns: repeat(2, 1fr); padding: 20px; }
+            .full-logo-card { margin: 0 20px 30px; }
+            .size-preview { margin: 0 20px 30px; flex-wrap: wrap; }
+        }
+
+        @media (max-width: 600px) {
+            .logos-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <h1>GhostStudent</h1>
+    <p>Collection de logos officiels · Palettes or, vert, jaune, rouge, noir, orange, turquoise</p>
+</div>
+
+<!-- PALETTE STRIP -->
+<div class="palette-strip">
+    <div class="palette-color" style="background:#FFD700;"></div>
+    <div class="palette-color" style="background:#FFA500;"></div>
+    <div class="palette-color" style="background:#FF6D00;"></div>
+    <div class="palette-color" style="background:#FFEB3B;"></div>
+    <div class="palette-color" style="background:#00C853;"></div>
+    <div class="palette-color" style="background:#00BCD4;"></div>
+    <div class="palette-color" style="background:#D32F2F;"></div>
+    <div class="palette-color" style="background:#0A0A0A;border:1px solid #333;"></div>
+</div>
+
+<!-- ===== SECTION 1: LOGOS PRINCIPAUX ===== -->
+<div class="section-title">◆ Logos Principaux</div>
+<div class="section-divider"></div>
+
+<!-- LOGO HERO – FULL WIDTH -->
+<div class="full-logo-card card-multi" id="logo-hero">
+    <div class="svg-wrap">
+        <svg width="520" height="140" viewBox="0 0 520 140" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <!-- GRADIENTS -->
+                <linearGradient id="ghostGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#FFD700"/>
+                    <stop offset="35%" style="stop-color:#FF6D00"/>
+                    <stop offset="70%" style="stop-color:#00BCD4"/>
+                    <stop offset="100%" style="stop-color:#00C853"/>
+                </linearGradient>
+                <linearGradient id="textGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#FFD700"/>
+                    <stop offset="50%" style="stop-color:#FFA500"/>
+                    <stop offset="100%" style="stop-color:#FFD700"/>
+                </linearGradient>
+                <linearGradient id="textGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" style="stop-color:#00E5FF"/>
+                    <stop offset="100%" style="stop-color:#00C853"/>
+                </linearGradient>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#1a1a1a"/>
+                    <stop offset="100%" style="stop-color:#0a0a0a"/>
+                </linearGradient>
+                <filter id="glow1">
+                    <feGaussianBlur stdDeviation="3" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="glow2">
+                    <feGaussianBlur stdDeviation="6" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <!-- CLIP PATH FOR GHOST SHAPE -->
+                <clipPath id="ghostClip">
+                    <path d="M20,55 Q20,10 60,10 Q100,10 100,55 L100,95 Q90,85 80,90 Q70,95 65,88 Q60,82 55,88 Q50,95 43,91 Q36,87 26,93 Z"/>
+                </clipPath>
+            </defs>
+
+            <!-- BACKGROUND PILL -->
+            <rect x="2" y="2" width="516" height="136" rx="22" fill="#111" stroke="url(#ghostGrad)" stroke-width="1.5" opacity="0.6"/>
+
+            <!-- GHOST ICON -->
+            <!-- Body -->
+            <path d="M20,58 Q20,12 60,12 Q100,12 100,58 L100,98 Q90,88 80,93 Q70,98 65,91 Q60,84 55,91 Q50,98 43,94 Q36,90 26,96 Z"
+                  fill="url(#ghostGrad)" filter="url(#glow2)" opacity="0.95"/>
+
+            <!-- Ghost highlight -->
+            <ellipse cx="52" cy="40" rx="10" ry="14" fill="rgba(255,255,255,0.12)"/>
+
+            <!-- Eyes -->
+            <ellipse cx="44" cy="52" rx="9" ry="10" fill="#0A0A0A"/>
+            <ellipse cx="76" cy="52" rx="9" ry="10" fill="#0A0A0A"/>
+            <!-- Eye shine -->
+            <circle cx="41" cy="49" r="3" fill="#FFD700"/>
+            <circle cx="73" cy="49" r="3" fill="#FFD700"/>
+            <circle cx="40" cy="48" r="1.2" fill="white"/>
+            <circle cx="72" cy="48" r="1.2" fill="white"/>
+
+            <!-- Mouth smile -->
+            <path d="M46,68 Q60,76 74,68" stroke="#0A0A0A" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+            <!-- STARS around ghost -->
+            <polygon points="15,20 17,15 19,20 24,20 20,23 22,28 17,25 12,28 14,23 10,20" fill="#FFD700" opacity="0.8" transform="scale(0.6) translate(-2,-5)"/>
+            <circle cx="108" cy="18" r="3" fill="#00E5FF" opacity="0.7"/>
+            <circle cx="15" cy="88" r="2" fill="#00C853" opacity="0.7"/>
+            <circle cx="105" cy="88" r="2.5" fill="#FF6D00" opacity="0.7"/>
+
+            <!-- GHOST TEXT -->
+            <text x="126" y="72" font-family="Exo 2, sans-serif" font-weight="900" font-size="58" fill="url(#textGrad1)" letter-spacing="-2" filter="url(#glow1)">Ghost</text>
+            <text x="126" y="115" font-family="Exo 2, sans-serif" font-weight="300" font-size="32" fill="url(#textGrad2)" letter-spacing="8">STUDENT</text>
+
+            <!-- ACCENT LINE -->
+            <line x1="126" y1="80" x2="510" y2="80" stroke="url(#ghostGrad)" stroke-width="1" opacity="0.3"/>
+
+            <!-- TAGLINE -->
+            <text x="510" y="72" font-family="Inter, sans-serif" font-weight="500" font-size="10" fill="#555" text-anchor="end" letter-spacing="1">TON COACH SCOLAIRE IA</text>
+
+            <!-- TOP RIGHT BADGE -->
+            <rect x="445" y="14" width="62" height="22" rx="11" fill="rgba(255,215,0,0.12)" stroke="#FFD700" stroke-width="1"/>
+            <text x="476" y="29" font-family="Orbitron, monospace" font-weight="700" font-size="8" fill="#FFD700" text-anchor="middle" letter-spacing="1">v2.0 IA</text>
+        </svg>
+    </div>
+    <div style="display:flex;gap:10px;">
+        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF6D00);color:#000;" onclick="downloadSVG('logo-hero')">⬇ Télécharger SVG</button>
+        <button class="download-btn" style="background:transparent;border:1px solid #333;color:#666;" onclick="copyLogo('logo-hero')">⎘ Copier</button>
+    </div>
+    <div class="logo-variant-name">Logo Principal · Version Complète Horizontale</div>
+</div>
+
+<!-- LOGOS GRID -->
+<div class="logos-grid">
+
+    <!-- LOGO 1: ICÔNE SEULE – GOLD -->
+    <div class="logo-card card-gold" id="logo-1">
+        <div class="svg-wrap logo-floating">
+            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="g1bg" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" style="stop-color:#2a1f00"/>
+                        <stop offset="100%" style="stop-color:#0a0800"/>
+                    </radialGradient>
+                    <linearGradient id="g1ghost" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFE566"/>
+                        <stop offset="40%" style="stop-color:#FFD700"/>
+                        <stop offset="100%" style="stop-color:#FF8C00"/>
+                    </linearGradient>
+                    <filter id="f1glow">
+                        <feGaussianBlur stdDeviation="4" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                <!-- Outer ring -->
+                <circle cx="70" cy="70" r="66" fill="url(#g1bg)" stroke="#FFD700" stroke-width="2"/>
+                <!-- Inner accent ring -->
+                <circle cx="70" cy="70" r="58" fill="none" stroke="#FFD700" stroke-width="0.5" opacity="0.3"/>
+
+                <!-- GHOST BODY -->
+                <path d="M35,75 Q35,28 70,28 Q105,28 105,75 L105,115 Q94,103 83,109 Q74,115 70,107 Q66,100 58,107 Q50,115 45,109 Q40,103 35,115 Z"
+                      fill="url(#g1ghost)" filter="url(#f1glow)"/>
+
+                <!-- Inner highlight -->
+                <ellipse cx="61" cy="58" rx="12" ry="16" fill="rgba(255,255,255,0.15)"/>
+
+                <!-- EYES -->
+                <ellipse cx="55" cy="70" rx="11" ry="12" fill="#0a0800"/>
+                <ellipse cx="85" cy="70" rx="11" ry="12" fill="#0a0800"/>
+                <!-- Pupils -->
+                <circle cx="52" cy="67" r="4" fill="#FF8C00"/>
+                <circle cx="82" cy="67" r="4" fill="#FF8C00"/>
+                <circle cx="51" cy="66" r="1.8" fill="white"/>
+                <circle cx="81" cy="66" r="1.8" fill="white"/>
+
+                <!-- SMILE -->
+                <path d="M57,86 Q70,94 83,86" stroke="#0a0800" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+                <!-- STAR decorations -->
+                <text x="22" y="35" font-size="14" fill="#FFD700" opacity="0.8">✦</text>
+                <text x="104" y="32" font-size="10" fill="#FFA500" opacity="0.7">✦</text>
+                <text x="18" y="100" font-size="8" fill="#FF6D00" opacity="0.6">✦</text>
+                <text x="110" y="105" font-size="12" fill="#FFD700" opacity="0.6">✦</text>
+
+                <!-- Cap / Hat -->
+                <path d="M52,31 L70,10 L88,31 Z" fill="#FF8C00" opacity="0.8"/>
+                <rect x="48" y="29" width="44" height="5" rx="2.5" fill="#FFD700"/>
+            </svg>
+        </div>
+        <div class="logo-label">Logo Icône Or</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF8C00);color:#000;" onclick="downloadSVG('logo-1')">⬇ SVG</button>
+    </div>
+
+    <!-- LOGO 2: TURQUOISE + VERT -->
+    <div class="logo-card card-turq" id="logo-2">
+        <div class="svg-wrap logo-floating" style="animation-delay:0.3s;">
+            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="g2bg" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" style="stop-color:#001a1f"/>
+                        <stop offset="100%" style="stop-color:#000a0c"/>
+                    </radialGradient>
+                    <linearGradient id="g2ghost" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00E5FF"/>
+                        <stop offset="50%" style="stop-color:#00BCD4"/>
+                        <stop offset="100%" style="stop-color:#00C853"/>
+                    </linearGradient>
+                    <filter id="f2glow">
+                        <feGaussianBlur stdDeviation="5" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+                <!-- Hexagon BG -->
+                <polygon points="70,6 128,38 128,102 70,134 12,102 12,38" fill="url(#g2bg)" stroke="#00BCD4" stroke-width="2"/>
+                <polygon points="70,14 120,43 120,97 70,126 20,97 20,43" fill="none" stroke="#00BCD4" stroke-width="0.5" opacity="0.3"/>
+
+                <!-- GHOST -->
+                <path d="M36,76 Q36,30 70,30 Q104,30 104,76 L104,116 Q93,104 82,110 Q73,116 70,108 Q67,101 59,108 Q51,116 46,110 Q41,104 36,116 Z"
+                      fill="url(#g2ghost)" filter="url(#f2glow)"/>
+
+                <!-- Highlight -->
+                <ellipse cx="60" cy="58" rx="11" ry="15" fill="rgba(255,255,255,0.18)"/>
+
+                <!-- EYES -->
+                <ellipse cx="55" cy="70" rx="10" ry="12" fill="#000a0c"/>
+                <ellipse cx="85" cy="70" rx="10" ry="12" fill="#000a0c"/>
+                <circle cx="52" cy="67" r="4" fill="#00E5FF"/>
+                <circle cx="82" cy="67" r="4" fill="#00E5FF"/>
+                <circle cx="51" cy="66" r="1.8" fill="white"/>
+                <circle cx="81" cy="66" r="1.8" fill="white"/>
+
+                <!-- SMILE -->
+                <path d="M57,86 Q70,95 83,86" stroke="#000a0c" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+                <!-- CIRCUIT LINES -->
+                <line x1="20" y1="60" x2="32" y2="60" stroke="#00BCD4" stroke-width="1" opacity="0.5"/>
+                <line x1="108" y1="60" x2="120" y2="60" stroke="#00C853" stroke-width="1" opacity="0.5"/>
+                <circle cx="20" cy="60" r="2" fill="#00BCD4" opacity="0.7"/>
+                <circle cx="120" cy="60" r="2" fill="#00C853" opacity="0.7"/>
+
+                <!-- ANTENNA -->
+                <line x1="70" y1="30" x2="70" y2="12" stroke="#00E5FF" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="70" cy="10" r="4" fill="#00E5FF" opacity="0.9"/>
+                <circle cx="70" cy="10" r="7" fill="none" stroke="#00E5FF" stroke-width="1" opacity="0.4"/>
+            </svg>
+        </div>
+        <div class="logo-label">Logo Tech Turquoise</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#00BCD4,#00C853);color:#000;" onclick="downloadSVG('logo-2')">⬇ SVG</button>
+    </div>
+
+    <!-- LOGO 3: ROUGE + ORANGE – FIRE -->
+    <div class="logo-card card-red" id="logo-3">
+        <div class="svg-wrap logo-floating" style="animation-delay:0.6s;">
+            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="g3bg" cx="50%" cy="30%" r="70%">
+                        <stop offset="0%" style="stop-color:#1a0500"/>
+                        <stop offset="100%" style="stop-color:#0a0200"/>
+                    </radialGradient>
+                    <linearGradient id="g3ghost" x1="0%" y1="100%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#D32F2F"/>
+                        <stop offset="40%" style="stop-color:#FF5252"/>
+                        <stop offset="70%" style="stop-color:#FF6D00"/>
+                        <stop offset="100%" style="stop-color:#FFD700"/>
+                    </linearGradient>
+                    <filter id="f3glow">
+                        <feGaussianBlur stdDeviation="5" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+
+                <!-- Shield BG -->
+                <path d="M70,6 L126,30 L126,80 Q126,118 70,136 Q14,118 14,80 L14,30 Z"
+                      fill="url(#g3bg)" stroke="#FF5252" stroke-width="2"/>
+                <path d="M70,14 L118,35 L118,80 Q118,112 70,128 Q22,112 22,80 L22,35 Z"
+                      fill="none" stroke="#FF5252" stroke-width="0.5" opacity="0.3"/>
+
+                <!-- FLAMES behind ghost -->
+                <ellipse cx="70" cy="115" rx="28" ry="10" fill="#FF6D00" opacity="0.3"/>
+                <path d="M55,105 Q58,90 70,85 Q82,90 85,105 Q80,95 70,100 Q60,95 55,105Z" fill="#FFD700" opacity="0.4"/>
+
+                <!-- GHOST -->
+                <path d="M37,75 Q37,30 70,30 Q103,30 103,75 L103,115 Q92,103 81,109 Q72,115 70,107 Q68,100 60,107 Q52,115 47,109 Q42,103 37,115 Z"
+                      fill="url(#g3ghost)" filter="url(#f3glow)"/>
+
+                <!-- Highlight -->
+                <ellipse cx="60" cy="57" rx="11" ry="15" fill="rgba(255,255,255,0.15)"/>
+
+                <!-- EYES – skull style -->
+                <ellipse cx="55" cy="70" rx="11" ry="12" fill="#0a0200"/>
+                <ellipse cx="85" cy="70" rx="11" ry="12" fill="#0a0200"/>
+                <circle cx="52" cy="67" r="4" fill="#FFD700"/>
+                <circle cx="82" cy="67" r="4" fill="#FFD700"/>
+                <circle cx="51" cy="66" r="1.8" fill="white"/>
+                <circle cx="81" cy="66" r="1.8" fill="white"/>
+
+                <!-- ANGRY brows -->
+                <line x1="46" y1="60" x2="62" y2="63" stroke="#0a0200" stroke-width="3" stroke-linecap="round"/>
+                <line x1="78" y1="63" x2="94" y2="60" stroke="#0a0200" stroke-width="3" stroke-linecap="round"/>
+
+                <!-- SMIRK -->
+                <path d="M57,85 Q68,93 83,88" stroke="#0a0200" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+                <!-- FIRE particles -->
+                <circle cx="28" cy="45" r="3" fill="#FFD700" opacity="0.7"/>
+                <circle cx="112" cy="50" r="2" fill="#FF6D00" opacity="0.6"/>
+                <circle cx="25" cy="90" r="2" fill="#FF5252" opacity="0.5"/>
+                <circle cx="115" cy="88" r="3" fill="#FFD700" opacity="0.6"/>
+            </svg>
+        </div>
+        <div class="logo-label">Logo Fire Rouge-Or</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#D32F2F,#FF6D00);color:#fff;" onclick="downloadSVG('logo-3')">⬇ SVG</button>
+    </div>
+
+    <!-- LOGO 4: VERT NATURE + OR -->
+    <div class="logo-card card-green" id="logo-4">
+        <div class="svg-wrap logo-floating" style="animation-delay:0.2s;">
+            <svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="g4bg" cx="50%" cy="50%" r="60%">
+                        <stop offset="0%" style="stop-color:#001a08"/>
+                        <stop offset="100%" style="stop-color:#000a03"/>
+                    </radialGradient>
+                    <linearGradient id="g4ghost" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFD700"/>
+                        <stop offset="50%" style="stop-color:#00E676"/>
+                        <stop offset="100%" style="stop-color:#00C853"/>
+                    </linearGradient>
+                    <filter id="f4glow">
+                        <feGaussianBlur stdDeviation="4" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+
+                <!-- LEAF / NATURE BG -->
+                <ellipse cx="70" cy="70" r="66" fill="url(#g4bg)" stroke="#00C853" stroke-width="2"/>
+                <!-- Leaf decoration -->
+                <path d="M20,70 Q30,20 70,15 Q110,20 120,70 Q110,120 70,125 Q30,120 20,70Z"
+                      fill="none" stroke="#00C853" stroke-width="0.5" opacity="0.2"/>
+
+                <!-- GHOST -->
+                <path d="M36,76 Q36,30 70,30 Q104,30 104,76 L104,116 Q93,104 82,110 Q73,116 70,108 Q67,101 59,108 Q51,116 46,110 Q41,104 36,116 Z"
+                      fill="url(#g4ghost)" filter="url(#f4glow)"/>
+
+                <!-- Highlight -->
+                <ellipse cx="60" cy="58" rx="11" ry="16" fill="rgba(255,255,255,0.15)"/>
+
+                <!-- EYES -->
+                <ellipse cx="55" cy="70" rx="10" ry="12" fill="#000a03"/>
+                <ellipse cx="85" cy="70" rx="10" ry="12" fill="#000a03"/>
+                <circle cx="52" cy="67" r="4" fill="#00E676"/>
+                <circle cx="82" cy="67" r="4" fill="#00E676"/>
+                <circle cx="51" cy="66" r="1.8" fill="white"/>
+                <circle cx="81" cy="66" r="1.8" fill="white"/>
+
+                <!-- SMILE -->
+                <path d="M57,86 Q70,95 83,86" stroke="#000a03" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+
+                <!-- BOOK icon on chest -->
+                <rect x="60" y="88" width="20" height="15" rx="2" fill="rgba(0,0,0,0.3)"/>
+                <line x1="70" y1="88" x2="70" y2="103" stroke="#FFD700" stroke-width="1.5"/>
+                <line x1="62" y1="93" x2="68" y2="93" stroke="#FFD700" stroke-width="1"/>
+                <line x1="72" y1="93" x2="78" y2="93" stroke="#FFD700" stroke-width="1"/>
+
+                <!-- LEAVES around -->
+                <path d="M20,40 Q25,28 35,32 Q28,38 20,40Z" fill="#00C853" opacity="0.6"/>
+                <path d="M120,40 Q115,28 105,32 Q112,38 120,40Z" fill="#00E676" opacity="0.5"/>
+                <path d="M15,95 Q18,82 28,86 Q22,92 15,95Z" fill="#FFD700" opacity="0.5"/>
+                <path d="M125,95 Q122,82 112,86 Q118,92 125,95Z" fill="#FFD700" opacity="0.5"/>
+            </svg>
+        </div>
+        <div class="logo-label">Logo Nature Vert-Or</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#00C853,#FFD700);color:#000;" onclick="downloadSVG('logo-4')">⬇ SVG</button>
+    </div>
+
+    <!-- LOGO 5: COMPACT WORDMARK -->
+    <div class="logo-card card-multi" id="logo-5">
+        <div class="svg-wrap">
+            <svg width="280" height="120" viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="g5text1" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#FFD700"/>
+                        <stop offset="100%" style="stop-color:#FF6D00"/>
+                    </linearGradient>
+                    <linearGradient id="g5text2" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#00BCD4"/>
+                        <stop offset="100%" style="stop-color:#00C853"/>
+                    </linearGradient>
+                    <linearGradient id="g5icon" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFD700"/>
+                        <stop offset="100%" style="stop-color:#FF6D00"/>
+                    </linearGradient>
+                    <filter id="f5glow">
+                        <feGaussianBlur stdDeviation="2" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+
+                <!-- ICON LEFT -->
+                <rect x="8" y="10" width="80" height="100" rx="18" fill="#1a1a1a" stroke="#FFD700" stroke-width="1.5"/>
+                <!-- Mini ghost inside badge -->
+                <path d="M20,65 Q20,30 48,30 Q76,30 76,65 L76,92 Q70,85 63,88 Q57,93 48,88 Q39,93 33,88 Q27,85 20,92 Z"
+                      fill="url(#g5icon)" filter="url(#f5glow)"/>
+                <ellipse cx="37" cy="62" rx="7" ry="8" fill="#1a1a1a"/>
+                <ellipse cx="59" cy="62" rx="7" ry="8" fill="#1a1a1a"/>
+                <circle cx="35" cy="60" r="2.5" fill="#FFD700"/>
+                <circle cx="57" cy="60" r="2.5" fill="#FFD700"/>
+                <path d="M38,74 Q48,80 58,74" stroke="#1a1a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+                <!-- Cap -->
+                <path d="M34,31 L48,14 L62,31Z" fill="#FF8C00"/>
+                <rect x="30" y="29" width="36" height="4" rx="2" fill="#FFD700"/>
+
+                <!-- TEXT RIGHT -->
+                <text x="100" y="58" font-family="Exo 2, sans-serif" font-weight="900" font-size="42" fill="url(#g5text1)" letter-spacing="-1">Ghost</text>
+                <text x="100" y="96" font-family="Exo 2, sans-serif" font-weight="300" font-size="24" fill="url(#g5text2)" letter-spacing="6">STUDENT</text>
+            </svg>
+        </div>
+        <div class="logo-label">Logo Compact Horizontal</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#00BCD4);color:#000;" onclick="downloadSVG('logo-5')">⬇ SVG</button>
+    </div>
+
+    <!-- LOGO 6: MONOCHROME GOLD -->
+    <div class="logo-card card-gold" id="logo-6">
+        <div class="svg-wrap">
+            <svg width="200" height="200" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <radialGradient id="g6" cx="40%" cy="30%" r="70%">
+                        <stop offset="0%" style="stop-color:#FFF5B0"/>
+                        <stop offset="40%" style="stop-color:#FFD700"/>
+                        <stop offset="100%" style="stop-color:#8B6000"/>
+                    </radialGradient>
+                    <filter id="f6">
+                        <feGaussianBlur stdDeviation="3" result="b"/>
+                        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+                    </filter>
+                </defs>
+
+                <!-- PREMIUM RING -->
+                <circle cx="100" cy="100" r="96" fill="none" stroke="url(#g6)" stroke-width="3"/>
+                <circle cx="100" cy="100" r="88" fill="none" stroke="#FFD700" stroke-width="0.5" opacity="0.3"/>
+
+                <!-- GHOST – DETAILED -->
+                <path d="M44,108 Q44,44 100,44 Q156,44 156,108 L156,162 Q140,146 124,153 Q113,160 100,152 Q87,145 76,153 Q60,160 44,144 Z"
+                      fill="url(#g6)" filter="url(#f6)"/>
+
+                <!-- Chest plate detail -->
+                <rect x="84" y="122" width="32" height="22" rx="4" fill="rgba(0,0,0,0.25)"/>
+                <text x="100" y="136" font-family="Orbitron, monospace" font-size="8" font-weight="700" fill="#FFD700" text-anchor="middle" letter-spacing="1">GS</text>
+
+                <!-- EYES -->
+                <ellipse cx="78" cy="98" rx="16" ry="18" fill="#0a0800"/>
+                <ellipse cx="122" cy="98" rx="16" ry="18" fill="#0a0800"/>
+                <!-- Iris -->
+                <circle cx="74" cy="94" r="7" fill="#FFD700"/>
+                <circle cx="118" cy="94" r="7" fill="#FFD700"/>
+                <!-- Pupil -->
+                <circle cx="73" cy="93" r="3" fill="#0a0800"/>
+                <circle cx="117" cy="93" r="3" fill="#0a0800"/>
+                <!-- Shine -->
+                <circle cx="71" cy="91" r="1.5" fill="white"/>
+                <circle cx="115" cy="91" r="1.5" fill="white"/>
+
+                <!-- SMILE -->
+                <path d="M80,118 Q100,128 120,118" stroke="#0a0800" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+                <!-- CAP -->
+                <path d="M72,46 L100,16 L128,46Z" fill="#FF8C00"/>
+                <rect x="67" y="43" width="66" height="7" rx="3.5" fill="#FFD700"/>
+                <circle cx="100" cy="16" r="5" fill="#FFD700"/>
+
+                <!-- STARS -->
+                <text x="30" y="62" font-size="16" fill="#FFD700" opacity="0.6">✦</text>
+                <text x="158" y="58" font-size="12" fill="#FFA500" opacity="0.5">✦</text>
+                <text x="25" y="140" font-size="10" fill="#FFD700" opacity="0.5">✦</text>
+                <text x="160" y="145" font-size="14" fill="#FF8C00" opacity="0.5">✦</text>
+
+                <!-- GS TEXT BELOW -->
+                <text x="100" y="188" font-family="Orbitron, monospace" font-weight="900" font-size="12" fill="#FFD700" text-anchor="middle" letter-spacing="8">GHOSTSTUDENT</text>
+            </svg>
+        </div>
+        <div class="logo-label">Logo Premium Or Monochrome</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#8B6000,#FFD700);color:#000;" onclick="downloadSVG('logo-6')">⬇ SVG</button>
+    </div>
+</div>
+
+<!-- ===== SECTION 2: LOGOS APP / FAVICON ===== -->
+<div class="section-title" style="margin-top:20px;">◆ Versions App Icon / Favicon</div>
+<div class="section-divider"></div>
+
+<div class="logos-grid">
+    <!-- APP ICON 1 -->
+    <div class="logo-card card-gold" id="app-1">
+        <div class="svg-wrap logo-pulse">
+            <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="a1bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#2a1a00"/>
+                        <stop offset="100%" style="stop-color:#0a0800"/>
+                    </linearGradient>
+                    <linearGradient id="a1g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFE566"/>
+                        <stop offset="100%" style="stop-color:#FF6D00"/>
+                    </linearGradient>
+                </defs>
+                <rect width="120" height="120" rx="28" fill="url(#a1bg)" stroke="#FFD700" stroke-width="2"/>
+                <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92 Z" fill="url(#a1g)"/>
+                <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
+                <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
+                <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
+                <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
+                <circle cx="42" cy="58" r="1.5" fill="white"/>
+                <circle cx="70" cy="58" r="1.5" fill="white"/>
+                <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M45,24 L60,8 L75,24Z" fill="#FF8C00"/>
+                <rect x="41" y="22" width="38" height="5" rx="2.5" fill="#FFD700"/>
+            </svg>
+        </div>
+        <div class="logo-label">App Icon Carré Or</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF6D00);color:#000;" onclick="downloadSVG('app-1')">⬇ 512px</button>
+    </div>
+
+    <!-- APP ICON 2 -->
+    <div class="logo-card card-turq" id="app-2">
+        <div class="svg-wrap logo-pulse" style="animation-delay:0.5s;">
+            <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="a2bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#001a20"/>
+                        <stop offset="100%" style="stop-color:#000a0e"/>
+                    </linearGradient>
+                    <linearGradient id="a2g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00E5FF"/>
+                        <stop offset="100%" style="stop-color:#00C853"/>
+                    </linearGradient>
+                </defs>
+                <rect width="120" height="120" rx="28" fill="url(#a2bg)" stroke="#00BCD4" stroke-width="2"/>
+                <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92 Z" fill="url(#a2g)"/>
+                <ellipse cx="46" cy="62" rx="9" ry="10" fill="#000a0e"/>
+                <ellipse cx="74" cy="62" rx="9" ry="10" fill="#000a0e"/>
+                <circle cx="43" cy="59" r="3.5" fill="#00E5FF"/>
+                <circle cx="71" cy="59" r="3.5" fill="#00E5FF"/>
+                <circle cx="42" cy="58" r="1.5" fill="white"/>
+                <circle cx="70" cy="58" r="1.5" fill="white"/>
+                <path d="M46,76 Q60,84 74,76" stroke="#000a0e" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Antenna tech -->
+                <line x1="60" y1="24" x2="60" y2="10" stroke="#00E5FF" stroke-width="2"/>
+                <circle cx="60" cy="8" r="4" fill="#00E5FF"/>
+            </svg>
+        </div>
+        <div class="logo-label">App Icon Carré Tech</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#00BCD4,#00C853);color:#000;" onclick="downloadSVG('app-2')">⬇ 512px</button>
+    </div>
+
+    <!-- APP ICON 3 – MULTICOLOR -->
+    <div class="logo-card card-multi" id="app-3">
+        <div class="svg-wrap logo-pulse" style="animation-delay:1s;">
+            <svg width="120" height="120" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="a3bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#1a1000"/>
+                        <stop offset="100%" style="stop-color:#0a0800"/>
+                    </linearGradient>
+                    <linearGradient id="a3g" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#FFD700"/>
+                        <stop offset="33%" style="stop-color:#FF6D00"/>
+                        <stop offset="66%" style="stop-color:#D32F2F"/>
+                        <stop offset="100%" style="stop-color:#00BCD4"/>
+                    </linearGradient>
+                </defs>
+                <rect width="120" height="120" rx="28" fill="url(#a3bg)"/>
+                <!-- Rainbow border -->
+                <rect x="1" y="1" width="118" height="118" rx="27" fill="none" stroke="url(#a3g)" stroke-width="2.5"/>
+                <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92 Z" fill="url(#a3g)"/>
+                <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
+                <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
+                <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
+                <circle cx="71" cy="59" r="3.5" fill="#00BCD4"/>
+                <circle cx="42" cy="58" r="1.5" fill="white"/>
+                <circle cx="70" cy="58" r="1.5" fill="white"/>
+                <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <path d="M45,24 L60,8 L75,24Z" fill="#FF6D00"/>
+                <rect x="41" y="22" width="38" height="5" rx="2.5" fill="#FFD700"/>
+            </svg>
+        </div>
+        <div class="logo-label">App Icon Multicolore</div>
+        <button class="download-btn" style="background:linear-gradient(135deg,#FFD700,#FF6D00,#00BCD4);color:#000;" onclick="downloadSVG('app-3')">⬇ 512px</button>
+    </div>
+</div>
+
+<!-- ===== SIZE PREVIEW ===== -->
+<div class="section-title" style="margin-top:10px;">◆ Aperçu Tailles</div>
+<div class="section-divider"></div>
+
+<div class="size-preview">
+    <!-- 512px -->
+    <div class="size-item">
+        <svg width="80" height="80" viewBox="0 0 120 120">
+            <defs>
+                <linearGradient id="sp1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
+                <linearGradient id="sp1bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="28" fill="url(#sp1bg)" stroke="#FFD700" stroke-width="2"/>
+            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp1)"/>
+            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
+            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
+            <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
+            <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
+            <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="size-label">512×512</div>
+    </div>
+    <!-- 256 -->
+    <div class="size-item">
+        <svg width="56" height="56" viewBox="0 0 120 120">
+            <defs>
+                <linearGradient id="sp2" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
+                <linearGradient id="sp2bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="28" fill="url(#sp2bg)" stroke="#FFD700" stroke-width="2"/>
+            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp2)"/>
+            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
+            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
+            <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
+            <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
+            <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="size-label">256×256</div>
+    </div>
+    <!-- 128 -->
+    <div class="size-item">
+        <svg width="36" height="36" viewBox="0 0 120 120">
+            <defs>
+                <linearGradient id="sp3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
+                <linearGradient id="sp3bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="28" fill="url(#sp3bg)" stroke="#FFD700" stroke-width="3"/>
+            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp3)"/>
+            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
+            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
+            <circle cx="43" cy="59" r="3.5" fill="#FFD700"/>
+            <circle cx="71" cy="59" r="3.5" fill="#FFD700"/>
+            <path d="M46,76 Q60,84 74,76" stroke="#0a0800" stroke-width="3" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="size-label">128×128</div>
+    </div>
+    <!-- 64 -->
+    <div class="size-item">
+        <svg width="24" height="24" viewBox="0 0 120 120">
+            <defs>
+                <linearGradient id="sp4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#FFD700"/><stop offset="100%" style="stop-color:#FF6D00"/></linearGradient>
+                <linearGradient id="sp4bg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#2a1a00"/><stop offset="100%" style="stop-color:#0a0800"/></linearGradient>
+            </defs>
+            <rect width="120" height="120" rx="28" fill="url(#sp4bg)" stroke="#FFD700" stroke-width="4"/>
+            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="url(#sp4)"/>
+            <ellipse cx="46" cy="62" rx="9" ry="10" fill="#0a0800"/>
+            <ellipse cx="74" cy="62" rx="9" ry="10" fill="#0a0800"/>
+        </svg>
+        <div class="size-label">64×64</div>
+    </div>
+    <!-- 32 -->
+    <div class="size-item">
+        <svg width="16" height="16" viewBox="0 0 120 120">
+            <rect width="120" height="120" rx="28" fill="#1a1000" stroke="#FFD700" stroke-width="5"/>
+            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="#FFD700"/>
+        </svg>
+        <div class="size-label">32×32</div>
+    </div>
+    <!-- 16 favicon -->
+    <div class="size-item">
+        <svg width="10" height="10" viewBox="0 0 120 120">
+            <rect width="120" height="120" rx="28" fill="#1a1000"/>
+            <path d="M24,66 Q24,24 60,24 Q96,24 96,66 L96,100 Q87,91 78,96 Q70,101 60,95 Q50,90 42,96 Q33,101 24,92Z" fill="#FFD700"/>
+        </svg>
+        <div class="size-label">16×16 (favicon)</div>
+    </div>
+</div>
+
+<!-- ===== PALETTE OFFICIELLE ===== -->
+<div class="section-title">◆ Palette Officielle GhostStudent</div>
+<div class="section-divider"></div>
+
+<div style="padding: 0 40px 40px; display:grid; grid-template-columns:repeat(8,1fr); gap:14px; max-width:1400px; margin:0 auto;">
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FFE566,#FFD700,#8B6000);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,215,0,0.2);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#FFD700;letter-spacing:1px;">OR</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FFD700</div>
+    </div>
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FFA500,#FF8C00);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,165,0,0.15);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#FFA500;letter-spacing:1px;">OR FONCÉ</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FF8C00</div>
+    </div>
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FFEB3B,#FFF176);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,235,59,0.15);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#FFEB3B;letter-spacing:1px;">JAUNE</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FFEB3B</div>
+    </div>
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#00E676,#00C853,#1B5E20);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(0,200,83,0.2);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#00C853;letter-spacing:1px;">VERT</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#00C853</div>
+    </div>
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FF5252,#D32F2F,#7F0000);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(211,47,47,0.2);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#FF5252;letter-spacing:1px;">ROUGE</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#D32F2F</div>
+    </div>
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#FF9100,#FF6D00,#E65100);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(255,109,0,0.2);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#FF6D00;letter-spacing:1px;">ORANGE</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#FF6D00</div>
+    </div>
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#00E5FF,#00BCD4,#006064);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(0,188,212,0.2);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#00BCD4;letter-spacing:1px;">TURQUOISE</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#00BCD4</div>
+    </div>
+
+    <div style="text-align:center;">
+        <div style="width:100%;height:80px;border-radius:14px;background:linear-gradient(135deg,#2a2a2a,#111,#000);border:1px solid #333;margin-bottom:8px;box-shadow:0 0 20px rgba(0,0,0,0.5);"></div>
+        <div style="font-size:0.7rem;font-weight:700;color:#666;letter-spacing:1px;">NOIR</div>
+        <div style="font-size:0.6rem;color:#555;margin-top:2px;">#0A0A0A</div>
+    </div>
+</div>
+
+<!-- ===== EXPORT PANEL ===== -->
+<div class="export-panel">
+    <button class="export-btn" onclick="downloadAll()">⬇ Télécharger tous les logos SVG</button>
+    <button class="export-btn" onclick="copyColors()">🎨 Copier la palette CSS</button>
+    <button class="export-btn" onclick="showBrandGuide()">📋 Guide de marque</button>
+</div>
+
+<!-- BRAND GUIDE MODAL -->
+<div id="brand-modal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.85);z-index:100;align-items:center;justify-content:center;backdrop-filter:blur(6px);">
+    <div style="background:#111;border:1px solid #333;border-radius:20px;padding:32px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+            <h2 style="font-family:'Orbitron',monospace;font-size:1rem;letter-spacing:3px;color:#FFD700;">GUIDE DE MARQUE</h2>
+            <button onclick="document.getElementById('brand-modal').style.display='none'" style="background:none;border:1px solid #333;color:#666;padding:6px 12px;border-radius:8px;cursor:pointer;font-family:inherit;">✕</button>
+        </div>
+        <div id="brand-content" style="font-size:0.85rem;line-height:1.8;color:#aaa;white-space:pre-wrap;font-family:'Inter',monospace;"></div>
+    </div>
+</div>
+
+<div style="height:60px;"></div>
+
+<script>
+// ===== DOWNLOAD SVG =====
+function downloadSVG(cardId) {
+    const card = document.getElementById(cardId);
+    const svg = card.querySelector('svg');
+    if (!svg) return;
+    const data = new XMLSerializer().serializeToString(svg);
+    const blob = new Blob([data], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `ghoststudent-logo-${cardId}.svg`;
+    a.click();
+    URL.revokeObjectURL(url);
+    showToast('✅ Logo téléchargé : ' + cardId + '.svg');
+}
+
+// ===== COPY LOGO =====
+function copyLogo(cardId) {
+    const card = document.getElementById(cardId);
+    const svg = card.querySelector('svg');
+    if (!svg) return;
+    const data = new XMLSerializer().serializeToString(svg);
+    navigator.clipboard.writeText(data).then(() => {
+        showToast('⎘ Code SVG copié dans le presse-papier !');
+    }).catch(() => {
+        showToast('❌ Copie non disponible dans ce navigateur', 'error');
+    });
+}
+
+// ===== DOWNLOAD ALL =====
+function downloadAll() {
+    const cards = ['logo-hero', 'logo-1', 'logo-2', 'logo-3', 'logo-4', 'logo-5', 'logo-6', 'app-1', 'app-2', 'app-3'];
+    let delay = 0;
+    cards.forEach(id => {
+        setTimeout(() => downloadSVG(id), delay);
+        delay += 400;
+    });
+    showToast('📦 Téléchargement de tous les logos en cours...');
+}
+
+// ===== COPY COLORS =====
+function copyColors() {
+    const css = `:root {
+  /* ===== PALETTE GHOSTSTUDENT ===== */
+  --gs-gold:        #FFD700; /* Or principal */
+  --gs-gold-dark:   #FF8C00; /* Or foncé */
+  --gs-gold-light:  #FFE566; /* Or clair */
+  --gs-yellow:      #FFEB3B; /* Jaune */
+  --gs-green:       #00C853; /* Vert */
+  --gs-green-light: #00E676; /* Vert clair */
+  --gs-green-dark:  #1B5E20; /* Vert foncé */
+  --gs-red:         #D32F2F; /* Rouge */
+  --gs-red-light:   #FF5252; /* Rouge clair */
+  --gs-orange:      #FF6D00; /* Orange */
+  --gs-orange-light:#FF9100; /* Orange clair */
+  --gs-turquoise:   #00BCD4; /* Turquoise */
+  --gs-turq-light:  #00E5FF; /* Turquoise clair */
+  --gs-turq-dark:   #006064; /* Turquoise foncé */
+  --gs-black:       #0A0A0A; /* Noir principal */
+  --gs-black2:      #1A1A1A; /* Noir carte */
+  
+  /* Gradients */
+  --gs-gradient-hero:    linear-gradient(135deg, #FFD700, #FF6D00, #D32F2F, #00BCD4);
+  --gs-gradient-gold:    linear-gradient(135deg, #FFE566, #FFD700, #FF8C00);
+  --gs-gradient-fire:    linear-gradient(135deg, #D32F2F, #FF5252, #FF6D00, #FFD700);
+  --gs-gradient-nature:  linear-gradient(135deg, #FFD700, #00E676, #00C853);
+  --gs-gradient-tech:    linear-gradient(135deg, #00E5FF, #00BCD4, #00C853);
+}`;
+    navigator.clipboard.writeText(css).then(() => {
+        showToast('🎨 Palette CSS copiée !');
+    }).catch(() => {
+        showToast('❌ Copie non disponible', 'error');
+    });
+}
+
+// ===== BRAND GUIDE =====
+function showBrandGuide() {
+    const guide = `GHOSTSTUDENT — GUIDE DE MARQUE
+══════════════════════════════
+
+🎨 COULEURS OFFICIELLES
+━━━━━━━━━━━━━━━━━━━━
+• Or principal    → #FFD700
+• Or foncé        → #FF8C00
+• Jaune           → #FFEB3B
+• Vert            → #00C853
+• Rouge           → #D32F2F
+• Orange          → #FF6D00
+• Turquoise       → #00BCD4
+• Noir            → #0A0A0A
+
+✍️ TYPOGRAPHIES
+━━━━━━━━━━━━━
+• Logo principal  → Exo 2 (900)
+• Titres          → Inter (800)
+• Corps           → Inter (400/500)
+• Accent/Badge    → Orbitron (700)
+
+📐 RÈGLES D'USAGE
+━━━━━━━━━━━━━━━
+• Fond recommandé : #0A0A0A (noir) ou blanc
+• Ne jamais déformer le logo
+• Espace minimum autour du logo : 20% de sa taille
+• Ne jamais changer les couleurs des yeux du fantôme
+
+🚫 INTERDITS
+━━━━━━━━━━
+• Fond coloré trop proche des couleurs du logo
+• Rotation ou distorsion du ghost
+• Texte sur l'icône fantôme
+• Utilisation sans fond sombre ou blanc
+
+✅ CAS D'USAGE
+━━━━━━━━━━━━
+• App mobile        → App Icon Carré (512×512)
+• Web / Site        → Logo Horizontal Complet
+• Favicon           → 32×32 or 16×16
+• Print / Affiche   → Logo Premium Or Mono
+• Réseaux sociaux   → App Icon 512×512
+
+🎯 POSITIONNEMENT
+━━━━━━━━━━━━━━━
+GhostStudent est un coach scolaire IA
+destiné aux collégiens, lycéens et étudiants.
+Ton : Motivant, moderne, bienveillant, intelligent.
+
+© 2025 GhostStudent · Tous droits réservés`;
+
+    document.getElementById('brand-content').textContent = guide;
+    document.getElementById('brand-modal').style.display = 'flex';
+}
+
+// ===== TOAST =====
+function showToast(msg, type = 'success') {
+    const t = document.createElement('div');
+    t.style.cssText = `
+        position:fixed;bottom:30px;right:30px;z-index:999;
+        padding:14px 22px;border-radius:12px;
+        font-size:0.83rem;font-weight:600;font-family:Inter,sans-serif;
+        background:${type === 'error' ? '#D32F2F' : 'linear-gradient(135deg,#FFD700,#FF6D00)'};
+        color:${type === 'error' ? 'white' : '#000'};
+        box-shadow:0 8px 32px rgba(255,215,0,0.25);
+        animation:toastIn 0.4s cubic-bezier(0.4,0,0.2,1);
+        backdrop-filter:blur(10px);
+        border:1px solid rgba(255,255,255,0.1);
+        max-width:320px;`;
+    t.textContent = msg;
+
+    const style = document.createElement('style');
+    style.textContent = `@keyframes toastIn{from{transform:translateY(20px) scale(0.9);opacity:0;}to{transform:translateY(0) scale(1);opacity:1;}}`;
+    document.head.appendChild(style);
+
+    document.body.appendChild(t);
+    setTimeout(() => { t.style.opacity='0'; t.style.transform='translateY(10px)'; t.style.transition='all 0.3s'; setTimeout(()=>t.remove(),300); }, 3000);
+}
+
+// ===== CLOSE BRAND MODAL =====
+document.getElementById('brand-modal').addEventListener('click', function(e) {
+    if (e.target === this) this.style.display = 'none';
+});
+
+// ===== HOVER EFFECTS =====
+document.querySelectorAll('.logo-card').forEach(card => {
+    card.addEventListener('mouseenter', function() {
+        this.style.transform = 'translateY(-8px) scale(1.01)';
+    });
+    card.addEventListener('mouseleave', function() {
+        this.style.transform = 'translateY(0) scale(1)';
+    });
+});
+</script>
+</body>
+</html>
